@@ -267,7 +267,26 @@ a{color:#1F4FD1}a:hover{color:#163A9C}
 .hatch{background:repeating-linear-gradient(135deg,#6B6B66 0 2px,transparent 2px 5px)}
 .num{font-variant-numeric:tabular-nums}
 .prog{transition:width 400ms linear, background-color 300ms ease-out}
-@media (prefers-reduced-motion: reduce){.prog{transition:none}}
+/* Heat tint (from arena.ai): one hue, stronger = higher number. Only on settled numbers. */
+.heat-legend{width:28px;height:10px;border-radius:2px;background:linear-gradient(90deg,rgba(244,192,6,.06),rgba(244,192,6,.32))}
+/* Live status icons (from arena.ai live sessions) */
+.st{display:inline-flex;align-items:center;gap:8px;white-space:nowrap}
+.ico{width:10px;height:10px;flex:none;box-sizing:border-box;border-radius:50%}
+.ico-run{background:#1F4FD1;animation:pulse 1.6s ease-out infinite}
+.ico-load{border:2px dotted #1F4FD1;animation:spin 2.4s linear infinite}
+.ico-queue{border:1.5px dashed #9A9A94}
+.ico-done{border-radius:0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M1.5 5.2l2.3 2.3L8.6 2.6' fill='none' stroke='%232F7D4F' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/10px no-repeat}
+.ico-model{border-radius:2px;border:1px solid #6B6B66}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(31,79,209,.45)}100%{box-shadow:0 0 0 7px rgba(31,79,209,0)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+/* Identity badges: model family (round) and chip (square) */
+.badge{display:inline-flex;align-items:center;justify-content:center;flex:none;width:22px;height:22px;border-radius:50%;font-size:10px;font-weight:600;letter-spacing:.02em}
+.b-llama{background:#EEF1FB;color:#1F4FD1}
+.b-mistral{background:#FFF1E6;color:#B4460C}
+.chip{display:inline-flex;align-items:center;justify-content:center;flex:none;min-width:22px;height:22px;padding:0 4px;box-sizing:border-box;border:1px solid #CFCFC9;border-radius:5px;background:#FFFFFF;font-size:11px;font-weight:600;color:#3A3A37}
+.chip-future{border-style:dashed;color:#5F5F5A}
+.who{display:inline-flex;align-items:center;gap:8px}
+@media (prefers-reduced-motion: reduce){.prog{transition:none}.ico-run,.ico-load{animation:none}}
 </style>
 </helmet>
 <div style="min-height: 100vh; display: flex; flex-wrap: wrap; background: #F6F6F4; color: #1B1B1A; font-family: Inter, system-ui, sans-serif; font-size: 14px; line-height: 1.45">
@@ -297,7 +316,7 @@ a{color:#1F4FD1}a:hover{color:#163A9C}
 
 <section aria-label="{{cardLabel}}" style="background: #FFFFFF; border: 1px solid #E4E4E0; border-radius: 12px; padding: 20px 24px; display: flex; flex-direction: column; gap: 12px">
 <div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px">
-<span style="font-weight: 600">{{cardTitle}} · Llama 3 70B on Chip B · FP8 · batch 32</span>
+<span class="st" style="font-weight: 600"><span class="ico ico-{{statusKind}}" aria-hidden="true"></span>{{cardTitle}} · Llama 3 70B on Chip B · FP8 · batch 32</span>
 <span class="num" style="color: #5F5F5A">{{requestsText}}</span>
 </div>
 <div role="progressbar" aria-valuenow="{{pct}}" aria-valuemin="0" aria-valuemax="100" aria-label="Run progress" style="height: 6px; border-radius: 3px; background: #ECECE8; overflow: hidden">
@@ -356,11 +375,11 @@ a{color:#1F4FD1}a:hover{color:#163A9C}
 <sc-raw-tbody>
 <sc-raw-tr>
 <sc-raw-td style="padding: 14px 16px; border-bottom: 1px solid #ECECE8"><input type="checkbox" disabled="" aria-label="Select run 413 (available when done)" style="width: 18px; height: 18px"></sc-raw-td>
-<sc-raw-td style="padding: 14px 8px; border-bottom: 1px solid #ECECE8"><span style="display: inline-flex; flex-wrap: wrap; align-items: center; gap: 8px"><a href="Run.dc.html" style="font-weight: 600; text-decoration: none">Llama 3 70B · FP8 · batch 64 · KV FP8</a><span style="font-size: 12px; color: #3A3A37; border: 1px solid #CFCFC9; border-radius: 4px; padding: 0 6px">New · from What-if</span></span></sc-raw-td>
-<sc-raw-td style="padding: 14px 8px; border-bottom: 1px solid #ECECE8">Chip B × 8</sc-raw-td>
-<sc-raw-td class="num" style="padding: 14px 8px; border-bottom: 1px solid #ECECE8; color: {{q.color}}; font-weight: {{q.weight}}">{{q.status}}</sc-raw-td>
-<sc-raw-td class="num" style="padding: 14px 8px; border-bottom: 1px solid #ECECE8; text-align: right">{{q.lat}} <span style="color: #5F5F5A">{{q.latNote}}</span></sc-raw-td>
-<sc-raw-td class="num" style="padding: 14px 8px; border-bottom: 1px solid #ECECE8; text-align: right; color: {{q.costColor}}">{{q.cost}}</sc-raw-td>
+<sc-raw-td style="padding: 14px 8px; border-bottom: 1px solid #ECECE8"><span style="display: inline-flex; flex-wrap: wrap; align-items: center; gap: 8px"><span class="badge b-llama" title="Llama · Meta" aria-hidden="true">Ll</span><a href="Run.dc.html" style="font-weight: 600; text-decoration: none">Llama 3 70B · FP8 · batch 64 · KV FP8</a><span style="font-size: 12px; color: #3A3A37; border: 1px solid #CFCFC9; border-radius: 4px; padding: 0 6px">New · from What-if</span></span></sc-raw-td>
+<sc-raw-td style="padding: 14px 8px; border-bottom: 1px solid #ECECE8"><span class="who"><span class="chip" aria-hidden="true">B</span>Chip B × 8</span></sc-raw-td>
+<sc-raw-td class="num" style="padding: 14px 8px; border-bottom: 1px solid #ECECE8; color: {{q.color}}; font-weight: {{q.weight}}"><span class="st"><span class="ico ico-{{q.kind}}" aria-hidden="true"></span>{{q.status}}</span></sc-raw-td>
+<sc-raw-td class="num" style="padding: 14px 8px; border-bottom: 1px solid #ECECE8; text-align: right; background: {{q.latBg}}">{{q.lat}} <span style="color: #5F5F5A">{{q.latNote}}</span></sc-raw-td>
+<sc-raw-td class="num" style="padding: 14px 8px; border-bottom: 1px solid #ECECE8; text-align: right; color: {{q.costColor}}; background: {{q.costBg}}">{{q.cost}}</sc-raw-td>
 <sc-raw-td style="padding: 14px 16px; border-bottom: 1px solid #ECECE8">
 <sc-if value="{{q.measured}}" hint-placeholder-val="{{ false }}"><span style="display: inline-flex; align-items: center; gap: 8px"><span aria-hidden="true" style="width: 10px; height: 10px; border-radius: 2px; background: #3A3A37"></span>Measured</span></sc-if>
 <sc-if value="{{q.notYet}}" hint-placeholder-val="{{ true }}"><span style="color: #5F5F5A">—</span></sc-if>
@@ -368,54 +387,54 @@ a{color:#1F4FD1}a:hover{color:#163A9C}
 </sc-raw-tr>
 <sc-raw-tr style="background: #FAFAF8">
 <sc-raw-td style="padding: 14px 16px; border-bottom: 1px solid #ECECE8"><input type="checkbox" checked="{{rows.r412.on}}" sc-camel-on-change="{{rows.r412.toggle}}" aria-label="Select run 412" style="width: 18px; height: 18px"></sc-raw-td>
-<sc-raw-td style="padding: 14px 8px; border-bottom: 1px solid #ECECE8"><a href="Run.dc.html" style="font-weight: 600; text-decoration: none">Llama 3 70B · FP8 · batch 32</a></sc-raw-td>
-<sc-raw-td style="padding: 14px 8px; border-bottom: 1px solid #ECECE8">Chip B × 8</sc-raw-td>
-<sc-raw-td class="num" style="padding: 14px 8px; border-bottom: 1px solid #ECECE8; color: {{statusColor}}; font-weight: {{statusWeight}}">{{statusText}}</sc-raw-td>
-<sc-raw-td class="num" style="padding: 14px 8px; border-bottom: 1px solid #ECECE8; text-align: right">{{latText}} <span style="color: #5F5F5A">{{latNote}}</span></sc-raw-td>
-<sc-raw-td class="num" style="padding: 14px 8px; border-bottom: 1px solid #ECECE8; text-align: right">$0.62</sc-raw-td>
+<sc-raw-td style="padding: 14px 8px; border-bottom: 1px solid #ECECE8"><span class="who"><span class="badge b-llama" title="Llama · Meta" aria-hidden="true">Ll</span><a href="Run.dc.html" style="font-weight: 600; text-decoration: none">Llama 3 70B · FP8 · batch 32</a></span></sc-raw-td>
+<sc-raw-td style="padding: 14px 8px; border-bottom: 1px solid #ECECE8"><span class="who"><span class="chip" aria-hidden="true">B</span>Chip B × 8</span></sc-raw-td>
+<sc-raw-td class="num" style="padding: 14px 8px; border-bottom: 1px solid #ECECE8; color: {{statusColor}}; font-weight: {{statusWeight}}"><span class="st"><span class="ico ico-{{statusKind}}" aria-hidden="true"></span>{{statusText}}</span></sc-raw-td>
+<sc-raw-td class="num" style="padding: 14px 8px; border-bottom: 1px solid #ECECE8; text-align: right; background: {{latBg}}">{{latText}} <span style="color: #5F5F5A">{{latNote}}</span></sc-raw-td>
+<sc-raw-td class="num" style="padding: 14px 8px; border-bottom: 1px solid #ECECE8; text-align: right; background: rgba(244,192,6,0.2)">$0.62</sc-raw-td>
 <sc-raw-td style="padding: 14px 16px; border-bottom: 1px solid #ECECE8"><span style="display: inline-flex; align-items: center; gap: 8px"><span aria-hidden="true" style="width: 10px; height: 10px; border-radius: 2px; background: #3A3A37"></span>Measured</span></sc-raw-td>
 </sc-raw-tr>
 <sc-raw-tr>
 <sc-raw-td style="padding: 14px 16px; border-bottom: 1px solid #ECECE8"><input type="checkbox" checked="{{rows.r409.on}}" sc-camel-on-change="{{rows.r409.toggle}}" aria-label="Select run 409" style="width: 18px; height: 18px"></sc-raw-td>
-<sc-raw-td style="padding: 14px 8px; border-bottom: 1px solid #ECECE8"><a href="Run.dc.html" style="font-weight: 600; text-decoration: none">Llama 3 70B · FP8 · batch 32</a></sc-raw-td>
-<sc-raw-td style="padding: 14px 8px; border-bottom: 1px solid #ECECE8">Chip A × 8</sc-raw-td>
-<sc-raw-td style="padding: 14px 8px; border-bottom: 1px solid #ECECE8">Done</sc-raw-td>
-<sc-raw-td class="num" style="padding: 14px 8px; border-bottom: 1px solid #ECECE8; text-align: right">48 ms</sc-raw-td>
-<sc-raw-td class="num" style="padding: 14px 8px; border-bottom: 1px solid #ECECE8; text-align: right">$0.71</sc-raw-td>
+<sc-raw-td style="padding: 14px 8px; border-bottom: 1px solid #ECECE8"><span class="who"><span class="badge b-llama" title="Llama · Meta" aria-hidden="true">Ll</span><a href="Run.dc.html" style="font-weight: 600; text-decoration: none">Llama 3 70B · FP8 · batch 32</a></span></sc-raw-td>
+<sc-raw-td style="padding: 14px 8px; border-bottom: 1px solid #ECECE8"><span class="who"><span class="chip" aria-hidden="true">A</span>Chip A × 8</span></sc-raw-td>
+<sc-raw-td style="padding: 14px 8px; border-bottom: 1px solid #ECECE8"><span class="st"><span class="ico ico-done" aria-hidden="true"></span>Done</span></sc-raw-td>
+<sc-raw-td class="num" style="padding: 14px 8px; border-bottom: 1px solid #ECECE8; text-align: right; background: rgba(244,192,6,0.25)">48 ms</sc-raw-td>
+<sc-raw-td class="num" style="padding: 14px 8px; border-bottom: 1px solid #ECECE8; text-align: right; background: rgba(244,192,6,0.22)">$0.71</sc-raw-td>
 <sc-raw-td style="padding: 14px 16px; border-bottom: 1px solid #ECECE8"><span style="display: inline-flex; align-items: center; gap: 8px"><span aria-hidden="true" style="width: 10px; height: 10px; border-radius: 2px; background: #3A3A37"></span>Measured</span></sc-raw-td>
 </sc-raw-tr>
 <sc-raw-tr>
 <sc-raw-td style="padding: 14px 16px; border-bottom: 1px solid #ECECE8"><input type="checkbox" checked="{{rows.r405.on}}" sc-camel-on-change="{{rows.r405.toggle}}" aria-label="Select run 405" style="width: 18px; height: 18px"></sc-raw-td>
-<sc-raw-td style="padding: 14px 8px; border-bottom: 1px solid #ECECE8"><a href="Run.dc.html" style="font-weight: 600; text-decoration: none">Llama 3 70B · BF16 · batch 16</a></sc-raw-td>
-<sc-raw-td style="padding: 14px 8px; border-bottom: 1px solid #ECECE8">Chip C × 8</sc-raw-td>
-<sc-raw-td style="padding: 14px 8px; border-bottom: 1px solid #ECECE8">Done</sc-raw-td>
-<sc-raw-td class="num" style="padding: 14px 8px; border-bottom: 1px solid #ECECE8; text-align: right">55 ms</sc-raw-td>
-<sc-raw-td class="num" style="padding: 14px 8px; border-bottom: 1px solid #ECECE8; text-align: right">$0.94</sc-raw-td>
+<sc-raw-td style="padding: 14px 8px; border-bottom: 1px solid #ECECE8"><span class="who"><span class="badge b-llama" title="Llama · Meta" aria-hidden="true">Ll</span><a href="Run.dc.html" style="font-weight: 600; text-decoration: none">Llama 3 70B · BF16 · batch 16</a></span></sc-raw-td>
+<sc-raw-td style="padding: 14px 8px; border-bottom: 1px solid #ECECE8"><span class="who"><span class="chip" aria-hidden="true">C</span>Chip C × 8</span></sc-raw-td>
+<sc-raw-td style="padding: 14px 8px; border-bottom: 1px solid #ECECE8"><span class="st"><span class="ico ico-done" aria-hidden="true"></span>Done</span></sc-raw-td>
+<sc-raw-td class="num" style="padding: 14px 8px; border-bottom: 1px solid #ECECE8; text-align: right; background: rgba(244,192,6,0.28)">55 ms</sc-raw-td>
+<sc-raw-td class="num" style="padding: 14px 8px; border-bottom: 1px solid #ECECE8; text-align: right; background: rgba(244,192,6,0.28)">$0.94</sc-raw-td>
 <sc-raw-td style="padding: 14px 16px; border-bottom: 1px solid #ECECE8"><span style="display: inline-flex; align-items: center; gap: 8px"><span aria-hidden="true" style="width: 10px; height: 10px; border-radius: 2px; background: #3A3A37"></span>Measured</span></sc-raw-td>
 </sc-raw-tr>
 <sc-raw-tr>
 <sc-raw-td style="padding: 14px 16px; border-bottom: 1px solid #ECECE8"><input type="checkbox" checked="{{rows.r398.on}}" sc-camel-on-change="{{rows.r398.toggle}}" aria-label="Select run 398" style="width: 18px; height: 18px"></sc-raw-td>
-<sc-raw-td style="padding: 14px 8px; border-bottom: 1px solid #ECECE8"><a href="Run.dc.html" style="font-weight: 600; text-decoration: none">Mistral 7B · INT8 · batch 64</a></sc-raw-td>
-<sc-raw-td style="padding: 14px 8px; border-bottom: 1px solid #ECECE8">Chip B × 1</sc-raw-td>
-<sc-raw-td style="padding: 14px 8px; border-bottom: 1px solid #ECECE8">Done</sc-raw-td>
-<sc-raw-td class="num" style="padding: 14px 8px; border-bottom: 1px solid #ECECE8; text-align: right">9 ms</sc-raw-td>
-<sc-raw-td class="num" style="padding: 14px 8px; border-bottom: 1px solid #ECECE8; text-align: right">$0.08</sc-raw-td>
+<sc-raw-td style="padding: 14px 8px; border-bottom: 1px solid #ECECE8"><span class="who"><span class="badge b-mistral" title="Mistral" aria-hidden="true">Mi</span><a href="Run.dc.html" style="font-weight: 600; text-decoration: none">Mistral 7B · INT8 · batch 64</a></span></sc-raw-td>
+<sc-raw-td style="padding: 14px 8px; border-bottom: 1px solid #ECECE8"><span class="who"><span class="chip" aria-hidden="true">B</span>Chip B × 1</span></sc-raw-td>
+<sc-raw-td style="padding: 14px 8px; border-bottom: 1px solid #ECECE8"><span class="st"><span class="ico ico-done" aria-hidden="true"></span>Done</span></sc-raw-td>
+<sc-raw-td class="num" style="padding: 14px 8px; border-bottom: 1px solid #ECECE8; text-align: right; background: rgba(244,192,6,0.08)">9 ms</sc-raw-td>
+<sc-raw-td class="num" style="padding: 14px 8px; border-bottom: 1px solid #ECECE8; text-align: right; background: rgba(244,192,6,0.06)">$0.08</sc-raw-td>
 <sc-raw-td style="padding: 14px 16px; border-bottom: 1px solid #ECECE8"><span style="display: inline-flex; align-items: center; gap: 8px"><span aria-hidden="true" style="width: 10px; height: 10px; border-radius: 2px; background: #3A3A37"></span>Measured</span></sc-raw-td>
 </sc-raw-tr>
 <sc-raw-tr>
 <sc-raw-td style="padding: 14px 16px; border-bottom: 1px solid #ECECE8"><input type="checkbox" checked="{{rows.p1.on}}" sc-camel-on-change="{{rows.p1.toggle}}" aria-label="Select projected run on future chip" style="width: 18px; height: 18px"></sc-raw-td>
-<sc-raw-td style="padding: 14px 8px; border-bottom: 1px solid #ECECE8"><a href="Run.dc.html" style="font-weight: 600; text-decoration: none">Llama 3 70B · FP8 · batch 32</a></sc-raw-td>
-<sc-raw-td style="padding: 14px 8px; border-bottom: 1px solid #ECECE8">Future chip (A10 node) × 4</sc-raw-td>
-<sc-raw-td style="padding: 14px 8px; border-bottom: 1px solid #ECECE8">Modeled</sc-raw-td>
-<sc-raw-td class="num" style="padding: 14px 8px; border-bottom: 1px solid #ECECE8; text-align: right">22 ms</sc-raw-td>
-<sc-raw-td class="num" style="padding: 14px 8px; border-bottom: 1px solid #ECECE8; text-align: right">$0.31</sc-raw-td>
+<sc-raw-td style="padding: 14px 8px; border-bottom: 1px solid #ECECE8"><span class="who"><span class="badge b-llama" title="Llama · Meta" aria-hidden="true">Ll</span><a href="Run.dc.html" style="font-weight: 600; text-decoration: none">Llama 3 70B · FP8 · batch 32</a></span></sc-raw-td>
+<sc-raw-td style="padding: 14px 8px; border-bottom: 1px solid #ECECE8"><span class="who"><span class="chip chip-future" aria-hidden="true">A10</span>Future chip (A10 node) × 4</span></sc-raw-td>
+<sc-raw-td style="padding: 14px 8px; border-bottom: 1px solid #ECECE8"><span class="st"><span class="ico ico-model hatch" aria-hidden="true"></span>Modeled</span></sc-raw-td>
+<sc-raw-td class="num" style="padding: 14px 8px; border-bottom: 1px solid #ECECE8; text-align: right; background: rgba(244,192,6,0.14)">22 ms</sc-raw-td>
+<sc-raw-td class="num" style="padding: 14px 8px; border-bottom: 1px solid #ECECE8; text-align: right; background: rgba(244,192,6,0.12)">$0.31</sc-raw-td>
 <sc-raw-td style="padding: 14px 16px; border-bottom: 1px solid #ECECE8"><span style="display: inline-flex; align-items: center; gap: 8px"><span class="hatch" aria-hidden="true" style="width: 10px; height: 10px; border-radius: 2px; border: 1px solid #6B6B66; box-sizing: border-box"></span>Projected · kelis</span></sc-raw-td>
 </sc-raw-tr>
 <sc-raw-tr>
 <sc-raw-td style="padding: 14px 16px"><input type="checkbox" disabled="" aria-label="Select run 6" style="width: 18px; height: 18px"></sc-raw-td>
-<sc-raw-td style="padding: 14px 8px; color: #5F5F5A">Llama 3 70B · FP8 · batch 64</sc-raw-td>
-<sc-raw-td style="padding: 14px 8px; color: #5F5F5A">Chip A × 8</sc-raw-td>
-<sc-raw-td style="padding: 14px 8px; color: #5F5F5A">Queued · 3rd in line</sc-raw-td>
+<sc-raw-td style="padding: 14px 8px; color: #5F5F5A"><span class="who"><span class="badge b-llama" title="Llama · Meta" aria-hidden="true">Ll</span>Llama 3 70B · FP8 · batch 64</span></sc-raw-td>
+<sc-raw-td style="padding: 14px 8px; color: #5F5F5A"><span class="who"><span class="chip" aria-hidden="true">A</span>Chip A × 8</span></sc-raw-td>
+<sc-raw-td style="padding: 14px 8px; color: #5F5F5A"><span class="st"><span class="ico ico-queue" aria-hidden="true"></span>Queued · 3rd in line</span></sc-raw-td>
 <sc-raw-td style="padding: 14px 8px; text-align: right; color: #5F5F5A">—</sc-raw-td>
 <sc-raw-td style="padding: 14px 8px; text-align: right; color: #5F5F5A">—</sc-raw-td>
 <sc-raw-td style="padding: 14px 16px; color: #5F5F5A">—</sc-raw-td>
@@ -427,6 +446,7 @@ a{color:#1F4FD1}a:hover{color:#163A9C}
 <p style="margin: 0; font-size: 12px; color: #5F5F5A; display: flex; flex-wrap: wrap; gap: 20px">
 <span style="display: inline-flex; align-items: center; gap: 8px"><span aria-hidden="true" style="width: 10px; height: 10px; border-radius: 2px; background: #3A3A37"></span>Measured on real hardware (aistack bench)</span>
 <span style="display: inline-flex; align-items: center; gap: 8px"><span class="hatch" aria-hidden="true" style="width: 10px; height: 10px; border-radius: 2px; border: 1px solid #6B6B66; box-sizing: border-box"></span>Projected by a model (kelis), not measured</span>
+<span style="display: inline-flex; align-items: center; gap: 8px"><span class="heat-legend" aria-hidden="true"></span>Darker cell = higher number (slower or pricier)</span>
 </p>
 
 </main>
@@ -529,8 +549,14 @@ class Component extends DCLogic {
     var p2 = mode === 'Done' ? 12 : this.state.pct2;
     var settle2 = (100 - p2) / 100;
     var lat2 = 32 + settle2 * 1.4 * ((p2 % 3) - 1);
+    // Status verbs (as in arena.ai's live sessions): say what the bench is doing right now.
+    var phase = function (p) { return p < 10 ? 'Warming up' : p < 80 ? 'Measuring decode' : p < 95 ? 'Measuring tail latency' : 'Writing results'; };
+    var heat = function (t) { return 'rgba(244,192,6,' + (0.04 + 0.24 * t).toFixed(2) + ')'; }; // t = value / column max
     var q = {
-      status: qs === 'queued' ? 'Queued · next on Chip B' : qs === 'loading' ? 'Starting · loading weights' : qs === 'running' ? 'Running · ' + p2 + '%' : 'Done · just now',
+      status: qs === 'queued' ? 'Queued · next on Chip B' : qs === 'loading' ? 'Loading weights' : qs === 'running' ? phase(p2) + ' · ' + p2 + '%' : 'Done · just now',
+      kind: qs === 'queued' ? 'queue' : qs === 'loading' ? 'load' : qs === 'running' ? 'run' : 'done',
+      latBg: qs === 'done' ? heat(32 / 55) : 'transparent',
+      costBg: qs === 'done' ? heat(0.49 / 0.94) : 'transparent',
       color: (qs === 'running' || qs === 'loading') ? '#1F4FD1' : (qs === 'done' ? '#1B1B1A' : '#5F5F5A'),
       weight: (qs === 'running' || qs === 'loading') ? 500 : 400,
       lat: qs === 'done' ? '32 ms' : (qs === 'running' && p2 >= 5 ? lat2.toFixed(1) + ' ms' : '—'),
@@ -563,7 +589,9 @@ class Component extends DCLogic {
       latPartial: lat.toFixed(1),
       ci: ci.toFixed(1),
       stableMin: stableMin,
-      statusText: done ? 'Done · just now' : 'Running · ' + pct + '%',
+      statusText: done ? 'Done · just now' : phase(pct) + ' · ' + pct + '%',
+      statusKind: done ? 'done' : 'run',
+      latBg: done ? heat(41 / 55) : 'transparent',
       statusColor: done ? '#1B1B1A' : '#1F4FD1',
       statusWeight: done ? 400 : 500,
       latText: done ? '41 ms' : lat.toFixed(1) + ' ms',
