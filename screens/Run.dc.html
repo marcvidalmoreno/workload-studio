@@ -293,64 +293,50 @@ button:disabled{background:#CFCFC9 !important;color:#3A3A37 !important;cursor:no
 <main style="flex: 999 1 560px; min-width: 0; box-sizing: border-box; padding: 32px 40px 48px; display: flex; flex-direction: column; gap: 24px; max-width: 1240px">
 
 <div style="display: flex; flex-direction: column; gap: 8px">
-<p style="margin: 0; font-size: 13px; color: #5F5F5A"><a href="Main.dc.html" style="text-decoration: none">Runs</a> / Run #412</p>
-<h1 style="margin: 0; font-size: 28px; font-weight: 600; letter-spacing: -0.01em; display: flex; align-items: center; gap: 12px"><span class="lab lab-meta" title="Llama · Meta" aria-hidden="true" style="width: 28px; height: 28px; background-size: 28px"></span>Llama 3 70B · Chip B × 8 · FP8 · batch 32</h1>
+<p style="margin: 0; font-size: 13px; color: #5F5F5A"><a href="Main.dc.html" style="text-decoration: none">Runs</a> / {{crumb}}</p>
+<h1 style="margin: 0; font-size: 28px; font-weight: 600; letter-spacing: -0.01em; display: flex; align-items: center; gap: 12px"><span class="lab lab-{{lab}}" title="{{labName}}" aria-hidden="true" style="width: 28px; height: 28px; background-size: 28px"></span>{{title}}</h1>
 <p style="margin: 0; color: #5F5F5A; display: flex; flex-wrap: wrap; gap: 16px">
-<span style="display: inline-flex; align-items: center; gap: 8px"><span aria-hidden="true" style="width: 10px; height: 10px; border-radius: 2px; background: #3A3A37"></span>Measured</span>
-<span>Done · 1,000 requests</span>
-<span>Prompt 2k tokens · output 512 tokens · KV cache BF16</span>
+<span style="display: inline-flex; align-items: center; gap: 8px"><sc-if value="{{measured}}"><span aria-hidden="true" style="width: 10px; height: 10px; border-radius: 2px; background: #3A3A37"></span></sc-if><sc-if value="{{projected}}"><span class="hatch" aria-hidden="true" style="width: 10px; height: 10px; border-radius: 2px; border: 1px solid #6B6B66; box-sizing: border-box"></span></sc-if>{{sourceLabel}}</span>
+<span>{{status}}</span>
+<span>{{setup}}</span>
 </p>
+<sc-if value="{{origin}}"><p style="margin: 0; font-size: 13px; color: #3A3A37">{{origin}}</p></sc-if>
 </div>
 
 <section aria-label="Verdict" style="background: #FFFFFF; border: 1px solid #E4E4E0; border-radius: 12px; padding: 24px; display: flex; flex-wrap: wrap; gap: 24px; align-items: center; justify-content: space-between">
 <div style="display: flex; flex-direction: column; gap: 6px; flex: 1 1 420px">
-<span style="font-size: 12px; font-weight: 600; color: #B4460C; letter-spacing: 0.04em">MAIN BOTTLENECK</span>
-<p style="margin: 0; font-size: 22px; font-weight: 600">Decode is memory-bound.</p>
-<p style="margin: 0; color: #3A3A37">62% of decode time is spent waiting on memory, while compute sits idle. Prefill looks healthy.</p>
+<span style="font-size: 12px; font-weight: 600; color: #B4460C; letter-spacing: 0.04em">{{kicker}}</span>
+<p style="margin: 0; font-size: 22px; font-weight: 600">{{verdict}}</p>
+<p style="margin: 0; color: #3A3A37">{{verdictNote}}</p>
 </div>
 <a href="#whatif" style="min-height: 44px; display: inline-flex; align-items: center; padding: 0 18px; border: 1px solid #1F4FD1; border-radius: 8px; color: #1F4FD1; font-weight: 600; text-decoration: none">Try a fix in What-if</a>
 </section>
 
 <div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px">
+<sc-for list="{{metrics}}" as="m" hint-placeholder-count="4">
 <div style="background: #FFFFFF; border: 1px solid #E4E4E0; border-radius: 12px; padding: 16px 18px; display: flex; flex-direction: column; gap: 4px">
-<span style="font-size: 12px; color: #5F5F5A">Throughput</span>
-<span class="num" style="font-size: 22px; font-weight: 600">2,340 <span style="font-size: 13px; font-weight: 400; color: #5F5F5A">tokens/s</span></span>
+<span style="font-size: 12px; color: #5F5F5A">{{m.label}}</span>
+<span class="num" style="font-size: 22px; font-weight: 600">{{m.value}} <span style="font-size: 13px; font-weight: 400; color: #5F5F5A">{{m.unit}}</span></span>
 </div>
-<div style="background: #FFFFFF; border: 1px solid #E4E4E0; border-radius: 12px; padding: 16px 18px; display: flex; flex-direction: column; gap: 4px">
-<span style="font-size: 12px; color: #5F5F5A">Latency p50</span>
-<span class="num" style="font-size: 22px; font-weight: 600">41 <span style="font-size: 13px; font-weight: 400; color: #5F5F5A">ms/token</span></span>
-</div>
-<div style="background: #FFFFFF; border: 1px solid #E4E4E0; border-radius: 12px; padding: 16px 18px; display: flex; flex-direction: column; gap: 4px">
-<span style="font-size: 12px; color: #5F5F5A">Cost</span>
-<span class="num" style="font-size: 22px; font-weight: 600">$0.62 <span style="font-size: 13px; font-weight: 400; color: #5F5F5A">/ 1M tokens</span></span>
-</div>
-<div style="background: #FFFFFF; border: 1px solid #E4E4E0; border-radius: 12px; padding: 16px 18px; display: flex; flex-direction: column; gap: 4px">
-<span style="font-size: 12px; color: #5F5F5A">Power</span>
-<span class="num" style="font-size: 22px; font-weight: 600">5.8 <span style="font-size: 13px; font-weight: 400; color: #5F5F5A">kW</span></span>
-</div>
+</sc-for>
 </div>
 
 <section aria-label="Where time goes" style="background: #FFFFFF; border: 1px solid #E4E4E0; border-radius: 12px; padding: 24px; display: flex; flex-direction: column; gap: 18px">
 <div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px">
-<h2 style="margin: 0; font-size: 16px; font-weight: 600">Where time goes, per request</h2>
-<a href="Trace.dc.html" style="font-size: 13px">Open full trace timeline</a>
+<h2 style="margin: 0; font-size: 16px; font-weight: 600">Where time goes, per request<sc-if value="{{projected}}"><span style="font-weight: 400; color: #5F5F5A">, projected</span></sc-if></h2>
+<sc-if value="{{hasTrace}}"><a href="Trace.dc.html" style="font-size: 13px">Open full trace timeline</a></sc-if>
 </div>
 
 <div style="display: grid; grid-template-columns: 80px minmax(0, 1fr); gap: 10px 16px; align-items: center">
-<span style="color: #5F5F5A">Prefill</span>
-<div role="img" aria-label="Prefill: compute 71%, memory 18%, communication 8%, idle 3%" style="display: flex; height: 28px; border-radius: 6px; overflow: hidden">
-<div style="width: 71%; background: #4A4A46"></div>
-<div style="width: 18%; background: #A9A9A3"></div>
-<div style="width: 8%; background: #CFCFC9"></div>
-<div style="width: 3%; background: #ECECE8"></div>
+<sc-for list="{{phases}}" as="ph" hint-placeholder-count="2">
+<span style="color: #5F5F5A">{{ph.name}}</span>
+<div role="img" aria-label="{{ph.aria}}" style="display: flex; height: 28px; border-radius: 6px; overflow: hidden">
+<div style="width: {{ph.c.w}}%; background: {{ph.c.bg}}; display: flex; align-items: center; padding-left: {{ph.c.pad}}px; box-sizing: border-box; color: #FFFFFF; font-size: 12px; font-weight: 600; white-space: nowrap">{{ph.c.txt}}</div>
+<div style="width: {{ph.m.w}}%; background: {{ph.m.bg}}; display: flex; align-items: center; padding-left: {{ph.m.pad}}px; box-sizing: border-box; color: #FFFFFF; font-size: 12px; font-weight: 600; white-space: nowrap">{{ph.m.txt}}</div>
+<div style="width: {{ph.x}}%; background: #CFCFC9"></div>
+<div style="width: {{ph.i}}%; background: #ECECE8"></div>
 </div>
-<span style="color: #5F5F5A">Decode</span>
-<div role="img" aria-label="Decode: compute 24%, memory 62%, communication 10%, idle 4%" style="display: flex; height: 28px; border-radius: 6px; overflow: hidden">
-<div style="width: 24%; background: #4A4A46"></div>
-<div style="width: 62%; background: #B4460C; display: flex; align-items: center; padding-left: 10px; box-sizing: border-box; color: #FFFFFF; font-size: 12px; font-weight: 600">62% waiting on memory</div>
-<div style="width: 10%; background: #CFCFC9"></div>
-<div style="width: 4%; background: #ECECE8"></div>
-</div>
+</sc-for>
 </div>
 
 <p style="margin: 0; font-size: 12px; color: #5F5F5A; display: flex; flex-wrap: wrap; gap: 18px">
@@ -366,19 +352,15 @@ button:disabled{background:#CFCFC9 !important;color:#3A3A37 !important;cursor:no
 
 <section aria-label="Same workload on other chips" style="flex: 1 1 380px; background: #FFFFFF; border: 1px solid #E4E4E0; border-radius: 12px; padding: 24px; display: flex; flex-direction: column; gap: 16px">
 <h2 style="margin: 0; font-size: 16px; font-weight: 600">Same workload, other chips</h2>
-<p style="margin: 0; font-size: 13px; color: #5F5F5A">Latency p50 per token · same scale, 0 to 60 ms · lower is better</p>
-<div style="display: grid; grid-template-columns: 90px minmax(0, 1fr) 56px; gap: 12px; align-items: center">
-<span>Chip A</span>
-<div style="height: 14px; background: #F0F0EC; border-radius: 4px"><div style="width: 80%; height: 100%; background: #8A8A84; border-radius: 4px"></div></div>
-<span class="num" style="text-align: right">48 ms</span>
-<span style="font-weight: 600">Chip B <span style="font-weight: 400; color: #5F5F5A">(this)</span></span>
-<div style="height: 14px; background: #F0F0EC; border-radius: 4px; outline: 2px solid #1F4FD1; outline-offset: 2px"><div style="width: 68.3%; height: 100%; background: #3A3A37; border-radius: 4px"></div></div>
-<span class="num" style="text-align: right; font-weight: 600">41 ms</span>
-<span>Chip C</span>
-<div style="height: 14px; background: #F0F0EC; border-radius: 4px"><div style="width: 91.7%; height: 100%; background: #8A8A84; border-radius: 4px"></div></div>
-<span class="num" style="text-align: right">55 ms</span>
+<p style="margin: 0; font-size: 13px; color: #5F5F5A">Latency p50 per token · same scale, 0 to {{scale}} ms · lower is better</p>
+<div style="display: grid; grid-template-columns: 110px minmax(0, 1fr) 56px; gap: 12px; align-items: center">
+<sc-for list="{{chips}}" as="c" hint-placeholder-count="3">
+<span style="font-weight: {{c.weight}}">{{c.name}}<sc-if value="{{c.self}}"> <span style="font-weight: 400; color: #5F5F5A">(this)</span></sc-if></span>
+<div style="height: 14px; background: #F0F0EC; border-radius: 4px; outline: {{c.outline}}; outline-offset: 2px"><div style="width: {{c.w}}%; height: 100%; background: {{c.bg}}; border-radius: 4px"></div></div>
+<span class="num" style="text-align: right; font-weight: {{c.weight}}">{{c.text}}</span>
+</sc-for>
 </div>
-<p style="margin: 0; font-size: 12px; color: #5F5F5A">All vendors share one neutral color. Only your current run is highlighted.</p>
+<p style="margin: 0; font-size: 12px; color: #5F5F5A">All vendors share one neutral color. Only your current run is highlighted.{{chipsNote}}</p>
 </section>
 
 <section id="whatif" aria-label="What-if" style="flex: 1 1 380px; background: #FFFFFF; border: 1px solid #E4E4E0; border-radius: 12px; padding: 24px; display: flex; flex-direction: column; gap: 16px">
@@ -394,18 +376,18 @@ button:disabled{background:#CFCFC9 !important;color:#3A3A37 !important;cursor:no
 
 <label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px">KV cache precision
 <sc-raw-select value="{{kv}}" sc-camel-on-change="{{onKv}}" style="min-height: 44px; padding: 0 10px; border: 1px solid #D6D6D1; border-radius: 8px; font: inherit; color: #1B1B1A; background: #FFFFFF">
-<option value="BF16">BF16 (measured)</option>
-<option value="FP8">FP8</option>
-<option value="INT4">INT4</option>
+<option value="BF16">{{kvOpt.BF16}}</option>
+<option value="FP8">{{kvOpt.FP8}}</option>
+<option value="INT4">{{kvOpt.INT4}}</option>
 </sc-raw-select>
 </label>
 
 <div style="display: flex; flex-direction: column; gap: 6px">
-<p style="margin: 0; font-size: 12px; color: #5F5F5A">Latency p50 per token · same scale, 0 to 60 ms</p>
+<p style="margin: 0; font-size: 12px; color: #5F5F5A">Latency p50 per token · same scale, 0 to {{scale}} ms</p>
 <div style="display: grid; grid-template-columns: 90px minmax(0, 1fr) 64px; gap: 12px; align-items: center; padding-top: 4px">
-<span style="font-size: 13px; display: inline-flex; align-items: center; gap: 6px"><span aria-hidden="true" style="width: 10px; height: 10px; border-radius: 2px; background: #3A3A37"></span>Measured</span>
-<div style="height: 14px; background: #F0F0EC; border-radius: 4px"><div style="width: 68.3%; height: 100%; background: #3A3A37; border-radius: 4px"></div></div>
-<span class="num" style="text-align: right">41 ms</span>
+<span style="font-size: 13px; display: inline-flex; align-items: center; gap: 6px"><span aria-hidden="true" style="width: 10px; height: 10px; border-radius: 2px; background: #3A3A37"></span>{{srcWord}}</span>
+<div style="height: 14px; background: #F0F0EC; border-radius: 4px"><div style="width: {{baseW}}%; height: 100%; background: #3A3A37; border-radius: 4px"></div></div>
+<span class="num" style="text-align: right">{{baseLat}} ms</span>
 
 <span style="font-size: 13px; display: inline-flex; align-items: center; gap: 6px"><span class="hatch" aria-hidden="true" style="width: 10px; height: 10px; border-radius: 2px; border: 1px solid #6B6B66; box-sizing: border-box"></span>Projected</span>
 <sc-if value="{{changed}}" hint-placeholder-val="{{ true }}">
@@ -426,11 +408,11 @@ button:disabled{background:#CFCFC9 !important;color:#3A3A37 !important;cursor:no
 
 <div aria-live="polite" style="display: flex; flex-direction: column; gap: 6px">
 <sc-if value="{{unchanged}}" hint-placeholder-val="{{ false }}">
-<p style="margin: 0; font-size: 13px; color: #5F5F5A">These are the measured settings. Move the slider or change the cache to see a projection.</p>
+<p style="margin: 0; font-size: 13px; color: #5F5F5A">These are the {{srcLower}} settings. Move the slider or change the cache to see a projection.</p>
 </sc-if>
 <sc-if value="{{changed}}" hint-placeholder-val="{{ true }}">
 <p style="margin: 0; font-size: 15px; font-weight: 600">{{deltaText}}</p>
-<p class="num" style="margin: 0; font-size: 13px; color: #3A3A37">Memory wait in decode: 62% measured, ~{{memPct}}% projected.</p>
+<p class="num" style="margin: 0; font-size: 13px; color: #3A3A37">Memory wait in decode: {{baseMem}}% {{srcLower}}, ~{{memPct}}% projected.</p>
 <sc-if value="{{spill}}" hint-placeholder-val="{{ false }}">
 <p style="margin: 0; font-size: 13px; color: #3A3A37">At this batch the KV cache no longer fits in chip memory, so memory wait climbs again.</p>
 </sc-if>
@@ -451,7 +433,7 @@ button:disabled{background:#CFCFC9 !important;color:#3A3A37 !important;cursor:no
 <a href="Main.dc.html" style="min-height: 44px; display: inline-flex; align-items: center; padding: 0 18px; border-radius: 8px; background: #1F4FD1; color: #FFFFFF; font-weight: 600; text-decoration: none">Queue a real run with these settings</a>
 </sc-if>
 <sc-if value="{{changed}}" hint-placeholder-val="{{ true }}">
-<button type="button" sc-camel-on-click="{{reset}}" style="min-height: 44px; padding: 0 12px; border: 0; background: transparent; color: #1F4FD1; font: inherit; font-weight: 500; cursor: pointer; text-decoration: underline">Back to measured settings</button>
+<button type="button" sc-camel-on-click="{{reset}}" style="min-height: 44px; padding: 0 12px; border: 0; background: transparent; color: #1F4FD1; font: inherit; font-weight: 500; cursor: pointer; text-decoration: underline">Back to {{srcLower}} settings</button>
 </sc-if>
 </div>
 </section>
@@ -464,12 +446,62 @@ button:disabled{background:#CFCFC9 !important;color:#3A3A37 !important;cursor:no
 class Component extends DCLogic {
   constructor(props) {
     super(props);
-    this.state = { batch: 32, kv: 'BF16' };
+    this.run = this.pickRun();
+    this.state = { batch: this.run.batch, kv: this.run.kv };
   }
 
-  // Sample projection model (not kelis). Calibrated so batch 32 + BF16 = the measured run:
-  // 41 ms/token, 62% memory wait. Weight reads amortize over the batch, KV traffic scales
-  // with cache precision, compute grows slowly with batch, KV spills past chip memory.
+  // Sample runs (same numbers as Runs and Compare 2 runs). Which one is shown comes from
+  // the link: Run.dc.html?run=409 (or r409, p1). No or unknown id: run #412.
+  // pre/dec = compute, memory, chip-to-chip, idle (% of time). chips: same workload elsewhere,
+  // proj = projected, not measured.
+  runs() {
+    return {
+      '412': { crumb: 'Run #412', title: 'Llama 3 70B · Chip B × 8 · FP8 · batch 32', lab: 'meta', source: 'measured',
+        status: 'Done · 1,000 requests', batch: 32, kv: 'BF16', lat: 41, thr: '2,340', cost: '0.62', power: '5.8',
+        pre: [71, 18, 8, 3], dec: [24, 62, 10, 4], verdict: 'Decode is memory-bound.',
+        note: '62% of decode time is spent waiting on memory, while compute sits idle. Prefill looks healthy.',
+        scale: 60, trace: true, chips: [['Chip A', 48], ['Chip B', 41, 'self'], ['Chip C', 55]] },
+      '409': { crumb: 'Run #409', title: 'Llama 3 70B · Chip A × 8 · FP8 · batch 32', lab: 'meta', source: 'measured',
+        status: 'Done · 1,000 requests', batch: 32, kv: 'BF16', lat: 48, thr: '2,000', cost: '0.71', power: '6.1',
+        pre: [68, 20, 9, 3], dec: [20, 66, 10, 4], verdict: 'Decode is memory-bound.',
+        note: '66% of decode time is spent waiting on memory. Chip B runs the same workload in 15% less time per token (run #412).',
+        scale: 60, chips: [['Chip A', 48, 'self'], ['Chip B', 41], ['Chip C', 55]] },
+      '405': { crumb: 'Run #405', title: 'Llama 3 70B · Chip C × 8 · BF16 · batch 16', lab: 'meta', source: 'measured',
+        status: 'Done · 1,000 requests', batch: 16, kv: 'BF16', lat: 55, thr: '1,450', cost: '0.94', power: '5.2',
+        pre: [64, 24, 8, 4], dec: [18, 70, 8, 4], verdict: 'Decode is memory-bound.',
+        note: '70% of decode time is spent waiting on memory. BF16 weights and a small batch both add to it.',
+        scale: 60, chips: [['Chip A', 50, 'proj'], ['Chip B', 45, 'proj'], ['Chip C', 55, 'self']] },
+      '398': { crumb: 'Run #398', title: 'Mistral 7B · Chip B × 1 · INT8 · batch 64', lab: 'mistral', source: 'measured',
+        status: 'Done · 1,000 requests', batch: 64, kv: 'FP8', lat: 9, thr: '6,800', cost: '0.08', power: '0.9',
+        pre: [80, 14, 0, 6], dec: [41, 46, 0, 13], verdict: 'Decode leans memory-bound, but only just.',
+        note: '46% of decode time waits on memory and 41% is compute. On a single chip there is no chip-to-chip traffic.',
+        scale: 15, chips: [['Chip A', 11, 'proj'], ['Chip B', 9, 'self'], ['Chip C', 12, 'proj']] },
+      '413': { crumb: 'Run #413', title: 'Llama 3 70B · Chip B × 8 · FP8 · batch 64', lab: 'meta', source: 'measured',
+        status: 'Done · 1,000 requests', batch: 64, kv: 'FP8', lat: 32, thr: '5,990', cost: '0.49', power: '6.0',
+        origin: 'Queued from What-if on run #412: projected ~31 ms per token, measured 32 ms.',
+        pre: [72, 17, 8, 3], dec: [42, 44, 10, 4], verdict: 'Decode is now close to balanced.',
+        note: 'Memory wait in decode fell from 62% to 44%, with compute at 42%. A bigger batch won\'t help much more.',
+        scale: 50, chips: [['Chip A', 38, 'proj'], ['Chip B', 32, 'self'], ['Chip C', 44, 'proj']] },
+      'p1': { crumb: 'Projected run', title: 'Llama 3 70B · Future chip (A10 node) × 4 · FP8 · batch 32', lab: 'meta', source: 'projected',
+        status: 'Modeled · not run on hardware yet', batch: 32, kv: 'BF16', lat: 22, thr: '~4,360', cost: '~0.31', power: '~3.1',
+        pre: [74, 14, 9, 3], dec: [46, 38, 12, 4], verdict: 'Decode would be compute-bound.',
+        note: 'More memory bandwidth on the A10 node moves the limit to compute. Confirm it with a real run once the hardware is available.',
+        scale: 60, chips: [['Future chip', 22, 'self'], ['Chip B', 41], ['Chip A', 48]] }
+    };
+  }
+
+  pickRun() {
+    var id = '';
+    try { id = new URLSearchParams(window.location.search).get('run') || ''; } catch (e) {}
+    id = id.replace(/^#/, '').replace(/^r(?=\d)/, '');
+    var all = this.runs();
+    return all[id] || all['412'];
+  }
+
+  // Sample projection model (not kelis). Calibrated on run #412 (batch 32 + BF16 = 41 ms/token,
+  // 62% memory wait). Weight reads amortize over the batch, KV traffic scales with cache
+  // precision, compute grows slowly with batch, KV spills past chip memory. Other runs use the
+  // same shape, scaled to their own measured latency and memory wait.
   project(b, kv) {
     var kvf = { BF16: 1, FP8: 0.5, INT4: 0.25 }[kv];
     var compute = 9.84 * Math.pow(b / 32, 0.35) * (kv === 'INT4' ? 1.15 : 1);
@@ -479,42 +511,99 @@ class Component extends DCLogic {
     return { total: total, mem: mem, compute: compute, spill: spillUnits > 0 };
   }
 
+  view() {
+    var r = this.run;
+    var proj = r.source === 'projected';
+    var memBound = r.dec[1] >= r.dec[0];
+    var pct = function (v) { return Math.max(0, Math.min(100, v / r.scale * 100)); };
+    var seg = function (w, base, hot, txt) {
+      return { w: w, bg: hot ? '#B4460C' : base, pad: hot ? 10 : 0, txt: hot ? txt : '' };
+    };
+    var phase = function (name, a, isDecode) {
+      var hotC = isDecode && !memBound, hotM = isDecode && memBound;
+      return {
+        name: name,
+        aria: name + ': compute ' + a[0] + '%, memory ' + a[1] + '%, communication ' + a[2] + '%, idle ' + a[3] + '%' + (hotC || hotM ? '. Main bottleneck.' : ''),
+        c: seg(a[0], '#4A4A46', hotC, a[0] + '% computing'),
+        m: seg(a[1], '#A9A9A3', hotM, a[1] + '% waiting on memory'),
+        x: a[2], i: a[3]
+      };
+    };
+    var anyProj = false;
+    var chips = r.chips.map(function (c) {
+      var self = c[2] === 'self', p = c[2] === 'proj';
+      if (p || (self && proj)) anyProj = true;
+      return {
+        name: c[0], self: self, weight: self ? 600 : 400,
+        outline: self ? '2px solid #1F4FD1' : 'none',
+        w: pct(c[1]).toFixed(1), bg: self ? '#3A3A37' : '#8A8A84',
+        text: (p || (self && proj) ? '~' : '') + c[1] + ' ms'
+      };
+    });
+    var setup = 'Prompt 2k tokens · output 512 tokens · KV cache ' + r.kv;
+    var kvOpt = {};
+    ['BF16', 'FP8', 'INT4'].forEach(function (k) { kvOpt[k] = k + (k === r.kv ? (proj ? ' (modeled)' : ' (measured)') : ''); });
+    return {
+      crumb: r.crumb, title: r.title, lab: r.lab, labName: r.lab === 'meta' ? 'Llama · Meta' : 'Mistral AI',
+      measured: !proj, projected: proj, sourceLabel: proj ? 'Projected (kelis)' : 'Measured',
+      status: r.status, setup: setup, origin: r.origin || '',
+      kicker: proj ? 'MAIN BOTTLENECK, PROJECTED' : 'MAIN BOTTLENECK',
+      verdict: r.verdict, verdictNote: r.note,
+      metrics: [
+        { label: 'Throughput', value: r.thr, unit: 'tokens/s' },
+        { label: 'Latency p50', value: (proj ? '~' : '') + r.lat, unit: 'ms/token' },
+        { label: 'Cost', value: (proj ? '~' : '') + '$' + r.cost.replace('~', ''), unit: '/ 1M tokens' },
+        { label: 'Power', value: r.power, unit: 'kW' }
+      ],
+      phases: [phase('Prefill', r.pre, false), phase('Decode', r.dec, true)],
+      hasTrace: !!r.trace,
+      scale: r.scale, chips: chips,
+      chipsNote: anyProj ? ' ~ = projected, not measured.' : '',
+      kvOpt: kvOpt,
+      srcWord: proj ? 'Modeled' : 'Measured', srcLower: proj ? 'modeled' : 'measured',
+      baseLat: (proj ? '~' : '') + r.lat, baseW: pct(r.lat).toFixed(1), baseMem: r.dec[1]
+    };
+  }
+
   renderVals() {
     var self = this;
+    var r = this.run;
+    var v = this.view();
     var b = this.state.batch;
     var kv = this.state.kv;
-    var measured = 41;
-    var scale = 60;
+    var measured = r.lat;
+    var p0 = this.project(r.batch, r.kv);
     var p = this.project(b, kv);
-    var unchanged = b === 32 && kv === 'BF16';
-    var L = p.total;
+    var unchanged = b === r.batch && kv === r.kv;
+    var L = measured * p.total / p0.total;
     var lo = L * 0.9;
     var hi = L * 1.1;
-    var pct = function (v) { return Math.max(0, Math.min(100, v / scale * 100)); };
+    var pct = function (x) { return Math.max(0, Math.min(100, x / r.scale * 100)); };
     var lowW = pct(lo);
     var bandW = Math.max(0, pct(hi) - lowW);
     var delta = Math.round((L - measured) / measured * 100);
     var deltaText;
-    if (Math.abs(delta) < 3) deltaText = 'About the same speed as the measured run, projected.';
+    if (Math.abs(delta) < 3) deltaText = 'About the same speed as the ' + v.srcLower + ' run, projected.';
     else if (delta < 0) deltaText = 'About ' + (-delta) + '% faster per token, projected.';
     else deltaText = 'About ' + delta + '% slower per token, projected.';
-    var memPct = Math.round(p.mem / L * 100);
-    var Lr = Math.round(L);
+    var memPct = Math.min(95, Math.round(r.dec[1] * (p.mem / p.total) / (p0.mem / p0.total)));
+    var fmt = function (x) { return x < 20 ? x.toFixed(1).replace(/\.0$/, '') : String(Math.round(x)); };
+    var Lr = fmt(L);
 
-    return {
+    return Object.assign(v, {
       batch: b,
       kv: kv,
-      batchNote: b === 32 ? '(measured)' : '(measured: 32)',
-      batchText: 'Batch ' + b + (b === 32 ? ', measured setting' : ''),
+      batchNote: b === r.batch ? '(' + v.srcLower + ')' : '(' + v.srcLower + ': ' + r.batch + ')',
+      batchText: 'Batch ' + b + (b === r.batch ? ', ' + v.srcLower + ' setting' : ''),
       changed: !unchanged,
       unchanged: unchanged,
       projW: pct(L).toFixed(1),
       lowW: lowW.toFixed(1),
       bandW: bandW.toFixed(1),
-      lo: Math.round(lo),
-      hi: Math.round(hi),
+      lo: fmt(lo),
+      hi: fmt(hi),
       projLabel: unchanged ? '—' : '~' + Lr + ' ms',
-      projAria: 'Projected about ' + Lr + ' ms per token, range ' + Math.round(lo) + ' to ' + Math.round(hi) + ' ms. Measured 41 ms.',
+      projAria: 'Projected about ' + Lr + ' ms per token, range ' + fmt(lo) + ' to ' + fmt(hi) + ' ms. ' + v.srcWord + ' ' + measured + ' ms.',
       deltaText: deltaText,
       memPct: memPct,
       spill: p.spill,
@@ -522,8 +611,8 @@ class Component extends DCLogic {
       int4: kv === 'INT4',
       onBatch: function (e) { self.setState({ batch: Number(e.target.value) }); },
       onKv: function (e) { self.setState({ kv: e.target.value }); },
-      reset: function () { self.setState({ batch: 32, kv: 'BF16' }); }
-    };
+      reset: function () { self.setState({ batch: r.batch, kv: r.kv }); }
+    });
   }
 }
 </script>

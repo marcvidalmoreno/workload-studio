@@ -411,7 +411,7 @@ a{color:#1F4FD1}a:hover{color:#163A9C}
 <sc-for list="{{table}}" as="r" hint-placeholder-count="7">
 <sc-raw-tr style="background: {{r.rowBg}}">
 <sc-raw-td style="padding: 14px 16px; border-bottom: 1px solid #ECECE8"><input type="checkbox" checked="{{r.on}}" disabled="{{r.disabled}}" sc-camel-on-change="{{r.toggle}}" aria-label="{{r.label}}" style="width: 18px; height: 18px"></sc-raw-td>
-<sc-raw-td style="padding: 14px 8px; border-bottom: 1px solid #ECECE8"><span style="display: inline-flex; flex-wrap: wrap; align-items: center; gap: 8px; color: {{r.muted}}"><span class="who"><span class="lab lab-{{r.lab}}" title="{{r.labName}}" aria-hidden="true"></span><sc-if value="{{r.link}}"><a href="Run.dc.html" style="font-weight: 600; text-decoration: none">{{r.name}}</a></sc-if><sc-if value="{{r.plain}}"><span>{{r.name}}</span></sc-if></span><sc-if value="{{r.tag}}"><span style="font-size: 12px; color: #3A3A37; border: 1px solid #CFCFC9; border-radius: 4px; padding: 0 6px">{{r.tag}}</span></sc-if></span></sc-raw-td>
+<sc-raw-td style="padding: 14px 8px; border-bottom: 1px solid #ECECE8"><span style="display: inline-flex; flex-wrap: wrap; align-items: center; gap: 8px; color: {{r.muted}}"><span class="who"><span class="lab lab-{{r.lab}}" title="{{r.labName}}" aria-hidden="true"></span><sc-if value="{{r.link}}"><a href="Run.dc.html?run={{r.id}}" style="font-weight: 600; text-decoration: none">{{r.name}}</a></sc-if><sc-if value="{{r.plain}}"><span>{{r.name}}</span></sc-if></span><sc-if value="{{r.tag}}"><span style="font-size: 12px; color: #3A3A37; border: 1px solid #CFCFC9; border-radius: 4px; padding: 0 6px">{{r.tag}}</span></sc-if></span></sc-raw-td>
 <sc-raw-td style="padding: 14px 8px; border-bottom: 1px solid #ECECE8"><span class="who" style="color: {{r.muted}}"><span class="chip {{r.chipClass}}" aria-hidden="true">{{r.chip}}</span>{{r.hw}}</span></sc-raw-td>
 <sc-raw-td class="num" style="padding: 14px 8px; border-bottom: 1px solid #ECECE8"><span class="st" style="color: {{r.statusColor}}; font-weight: {{r.statusWeight}}"><span class="ico ico-{{r.kind}} {{r.kindExtra}}" aria-hidden="true"></span>{{r.status}}</span></sc-raw-td>
 <sc-raw-td class="num" style="padding: 14px 8px; border-bottom: 1px solid #ECECE8; text-align: right; background: {{r.latBg}}; color: {{r.muted}}"><span class="cellnum"><span>{{r.latText}} <span style="color: #5F5F5A">{{r.latNote}}</span></span><sc-if value="{{barsOn}}"><span class="mbar" aria-hidden="true"><span class="mfill {{r.latFill}}" style="width: {{r.latW}}%"></span></span></sc-if></span></sc-raw-td>
@@ -598,7 +598,7 @@ class Component extends DCLogic {
       var settled = function (live) { return !live; };
       var fill = r.source === 'projected' ? 'f-proj hatch' : '';
       return {
-        name: r.name, link: !r.plain, plain: !!r.plain, tag: r.tag || '', lab: r.lab, labName: r.lab === 'meta' ? 'Llama · Meta' : 'Mistral AI',
+        id: r.id, name: r.name, link: !r.plain, plain: !!r.plain, tag: r.tag || '', lab: r.lab, labName: r.lab === 'meta' ? 'Llama · Meta' : 'Mistral AI',
         chip: r.chip, chipClass: r.chipClass || '', hw: r.hw, muted: r.muted || 'inherit',
         status: r.status, kind: r.kind, kindExtra: r.kindExtra || '', statusColor: r.statusColor || 'inherit', statusWeight: r.statusWeight || 400,
         latText: r.latText, latNote: r.latNote || '',

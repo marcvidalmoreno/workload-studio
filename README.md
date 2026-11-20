@@ -13,6 +13,8 @@ python -m http.server 4330 --bind 127.0.0.1
 - http://localhost:4330/guide.html: user guide (2-minute tour, signs, every screen)
 - http://localhost:4330/board.html: all six screens on one page
 - http://localhost:4330/screens/Main.dc.html: one screen; links move between screens for real
+- Run detail shows the run in its link: `Run.dc.html?run=409` (also `r409`, `p1`); no id means run #412.
+  The run data lives in `runs()` in `screens/Run.dc.html`. The one-file build ignores the id (always #412).
 
 Edit `screens/*.dc.html` (plain HTML; `<x-dc>` markup rendered by `shared/dc-runtime.js` with React).
 
