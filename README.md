@@ -10,6 +10,7 @@ here so it can be edited and versioned. Sample data only, not an imec product.
 python -m http.server 4330 --bind 127.0.0.1
 ```
 
+- http://localhost:4330/guide.html: user guide (2-minute tour, signs, every screen)
 - http://localhost:4330/board.html: all six screens on one page
 - http://localhost:4330/screens/Main.dc.html: one screen; links move between screens for real
 
@@ -28,7 +29,12 @@ Edit `screens/*.dc.html` (plain HTML; `<x-dc>` markup rendered by `shared/dc-run
 
 ```
 node tools/build.mjs          # dist/workload-studio-prototype.html (self-contained, ~1 MB)
-node tools/build.mjs --copy   # also into the resume repo's imec prep folder
+node tools/build.mjs --copy   # also into the resume repo's imec prep folder, with the guide
+```
+
+After changing a screen, refresh the guide screenshots (`guide/*.png`) if it looks different.
+
+```
 ```
 
 The build reuses `source/export.html` (the original export + a local router and fit-to-width

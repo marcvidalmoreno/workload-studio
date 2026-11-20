@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Workload Studio · User guide</title>
+<style>
+:root{--ink:#1B1B1A;--muted:#5F5F5A;--line:#E4E4E0;--bg:#F6F6F4;--panel:#FFFFFF;--accent:#1F4FD1;--accent-bg:#EEF1FB;--warn:#B4460C}
+*{box-sizing:border-box}
+html{background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
+body{margin:0}
+a{color:var(--accent)}a:hover{color:#163A9C}
+.wrap{max-width:1180px;margin:0 auto;padding:40px 24px 80px;display:grid;grid-template-columns:220px minmax(0,1fr);gap:48px}
+nav.toc{position:sticky;top:24px;align-self:start;font-size:14px}
+nav.toc p{margin:0 0 8px;font-size:12px;letter-spacing:.04em;color:var(--muted)}
+nav.toc ol{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:2px}
+nav.toc a{display:block;padding:6px 10px;border-radius:8px;color:var(--ink);text-decoration:none}
+nav.toc a:hover{background:var(--accent-bg);color:var(--accent)}
+main{min-width:0}
+header{margin-bottom:40px}
+.eyebrow{margin:0;font-size:12px;letter-spacing:.04em;color:var(--muted)}
+h1{margin:4px 0 8px;font-size:34px;line-height:1.2;letter-spacing:-.01em}
+.lede{margin:0;max-width:62ch;color:#3A3A37;font-size:18px}
+.note{margin:16px 0 0;font-size:14px;color:var(--muted)}
+h2{margin:56px 0 12px;font-size:24px;letter-spacing:-.01em;scroll-margin-top:24px}
+h3{margin:24px 0 6px;font-size:16px}
+p,li{max-width:70ch}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:20px 24px}
+ol.tour{margin:0;padding:0;list-style:none;counter-reset:s;display:flex;flex-direction:column;gap:12px}
+ol.tour li{counter-increment:s;display:grid;grid-template-columns:32px 1fr;gap:12px;align-items:start;max-width:none}
+ol.tour li::before{content:counter(s);display:flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:50%;background:var(--accent-bg);color:var(--accent);font-weight:600;font-size:14px}
+.say{display:block;margin-top:2px;color:var(--muted);font-size:14px}
+table.signs{width:100%;border-collapse:collapse;font-size:15px}
+table.signs td{padding:10px 12px 10px 0;border-bottom:1px solid #ECECE8;vertical-align:middle}
+table.signs td:first-child{width:72px}
+table.signs tr:last-child td{border-bottom:0}
+figure{margin:16px 0 0}
+figure a{display:block;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff;max-height:420px}
+figure img{display:block;width:100%;height:auto}
+figure a:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+figcaption{margin-top:8px;font-size:13px;color:var(--muted)}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px 32px;margin-top:8px}
+.cols h3{margin-top:12px}
+.cols ul{margin:0;padding-left:18px}
+.why{margin-top:16px;padding:12px 16px;border-left:3px solid var(--accent);background:var(--accent-bg);border-radius:0 8px 8px 0;font-size:15px}
+.why b{color:var(--accent)}
+.open{display:inline-flex;align-items:center;min-height:40px;padding:0 14px;border:1px solid var(--accent);border-radius:8px;font-weight:600;text-decoration:none;font-size:14px}
+.screen-head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px 16px}
+.screen-head h2{margin-bottom:0}
+footer{margin-top:64px;padding-top:24px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
+code{font:13px ui-monospace,Consolas,monospace;background:#ECECE8;padding:1px 5px;border-radius:4px}
+/* the signs, same as in the screens */
+.sq{display:inline-block;width:12px;height:12px;border-radius:2px;background:#3A3A37;vertical-align:middle}
+.hatch{background:repeating-linear-gradient(135deg,#6B6B66 0 2px,transparent 2px 5px);border:1px solid #6B6B66}
+.heat{display:inline-block;width:40px;height:14px;border-radius:3px;background:linear-gradient(90deg,rgba(244,192,6,.06),rgba(244,192,6,.32));vertical-align:middle}
+.ico{display:inline-block;width:12px;height:12px;border-radius:50%;vertical-align:middle;box-sizing:border-box}
+.ico-run{background:#1F4FD1;animation:pulse 1.6s ease-out infinite}
+.ico-load{border:2px dotted #1F4FD1;animation:spin 2.4s linear infinite}
+.ico-queue{border:1.5px dashed #9A9A94}
+.ico-done{border-radius:0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M1.5 5.2l2.3 2.3L8.6 2.6' fill='none' stroke='%232F7D4F' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/12px no-repeat}
+.target{display:inline-block;position:relative;width:48px;height:12px;background:#F0F0EC;border-radius:3px;vertical-align:middle}
+.target::before{content:"";position:absolute;inset:0 40% 0 0;background:#3A3A37;border-radius:3px}
+.target::after{content:"";position:absolute;left:75%;top:-3px;width:2px;height:18px;background:#B4460C}
+.chip{display:inline-flex;align-items:center;justify-content:center;min-width:22px;height:22px;padding:0 4px;border:1px solid #CFCFC9;border-radius:5px;background:#fff;font-size:11px;font-weight:600;color:#3A3A37;vertical-align:middle}
+.lab{display:inline-block;width:20px;height:20px;vertical-align:middle;background:center/20px no-repeat}
+.lab-meta{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 12c-1.7-2.7-3.1-5-5.1-5C4.6 7 3 9.3 3 12s1.6 5 3.9 5c2 0 3.4-2.3 5.1-5zm0 0c1.7 2.7 3.1 5 5.1 5 2.3 0 3.9-2.3 3.9-5s-1.6-5-3.9-5c-2 0-3.4 2.3-5.1 5z' fill='none' stroke='%230467DF' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E")}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(31,79,209,.45)}100%{box-shadow:0 0 0 7px rgba(31,79,209,0)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.ico-run,.ico-load{animation:none}}
+@media (max-width:900px){.wrap{grid-template-columns:1fr;gap:24px}nav.toc{position:static}nav.toc ol{flex-direction:row;flex-wrap:wrap}}
+@media print{nav.toc,.open{display:none}.wrap{display:block}figure a{max-height:none}h2{break-after:avoid}figure{break-inside:avoid}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<nav class="toc" aria-label="Guide sections">
+<p>USER GUIDE</p>
+<ol>
+<li><a href="#tour">2-minute tour</a></li>
+<li><a href="#signs">Reading the signs</a></li>
+<li><a href="#runs">Runs</a></li>
+<li><a href="#run-detail">Run detail</a></li>
+<li><a href="#find-hardware">Find hardware</a></li>
+<li><a href="#compare-runs">Compare 2 runs</a></li>
+<li><a href="#upload">Upload a checkpoint</a></li>
+<li><a href="#trace">Trace timeline</a></li>
+<li><a href="#limits">What's not built</a></li>
+</ol>
+</nav>
+
+<main>
+<header>
+<p class="eyebrow">AISTACK · WORKLOAD STUDIO · CONCEPT</p>
+<h1>User guide</h1>
+<p class="lede">Workload Studio helps a team decide where to run an AI model: run it on real hardware, see what slows it down, try a fix, and pick the setup that meets the target at the lowest cost.</p>
+<p class="note"><a href="board.html">See all six screens on one page</a>.</p>
+<p class="note">A concept mockup with sample data, not an imec product. Numbers are illustrative; chips are named A, B and C on purpose.</p>
+</header>
+
+<section aria-labelledby="tour">
+<h2 id="tour">The 2-minute tour</h2>
+<div class="card">
+<ol class="tour">
+<li><div><b>Runs:</b> a benchmark of Llama 3 70B on Chip B is running. Watch the status change from <i>Measuring decode</i> to <i>Done</i>, then the next run in the queue starts loading.<span class="say">Say: "You always see what the bench is doing, not just a spinner."</span></div></li>
+<li><div>When it finishes, the card names the <b>main bottleneck</b>. Click <b>See why</b>.<span class="say">Say: "The answer first, the detail one click away."</span></div></li>
+<li><div><b>Run detail:</b> decode is memory-bound. In <b>What-if</b>, raise the batch size or switch the KV cache to FP8 and read the projected result next to the measured one.<span class="say">Say: "Projected and measured never look the same."</span></div></li>
+<li><div><b>Find hardware:</b> read the recommendation sentence, then the ranked setups underneath, with the future chip kept apart.<span class="say">Say: "We only rank what we measured. Projections are honest about being projections."</span></div></li>
+<li><div><b>Upload a checkpoint:</b> before anything is sent, you see where the weights are stored, who can open them and the date they're deleted.<span class="say">Say: "Trust is designed in, not added in a privacy page."</span></div></li>
+<li><div><b>Trace timeline</b> (optional): <b>Zoom to the memory wait</b> shows the same orange gap on all 8 chips, so it's the memory, not one slow chip.</div></li>
+</ol>
+</div>
+</section>
+
+<section aria-labelledby="signs">
+<h2 id="signs">Reading the signs</h2>
+<p>The same few signs mean the same thing on every screen.</p>
+<div class="card">
+<table class="signs">
+<tr><td><span class="sq" aria-hidden="true"></span></td><td><b>Measured</b>: a real run on real hardware (aistack bench).</td></tr>
+<tr><td><span class="sq hatch" aria-hidden="true"></span></td><td><b>Projected</b>: estimated by a model (kelis), not measured. Hatched bars, dashed cards and a "~" before the number. Never ranked against measured runs.</td></tr>
+<tr><td><span class="heat" aria-hidden="true"></span></td><td><b>Darker cell = higher number</b> (slower or pricier) in the Runs table. Only settled numbers are shaded; a live number stays plain until the run ends.</td></tr>
+<tr><td><span class="target" aria-hidden="true"></span></td><td><b>Bar and target line</b>: the bar is the result, the orange line is your target. Bars on one screen share one scale, so lengths can be compared.</td></tr>
+<tr><td><span class="ico ico-run" aria-hidden="true"></span></td><td><b>Running</b>, with what it's doing: <i>Warming up</i>, <i>Measuring decode</i>, <i>Measuring tail latency</i>, <i>Writing results</i>.</td></tr>
+<tr><td><span class="ico ico-load" aria-hidden="true"></span></td><td><b>Loading weights</b>: the run is starting.</td></tr>
+<tr><td><span class="ico ico-queue" aria-hidden="true"></span></td><td><b>Queued</b>, with its place in line.</td></tr>
+<tr><td><span class="ico ico-done" aria-hidden="true"></span></td><td><b>Done</b>.</td></tr>
+<tr><td><span class="lab lab-meta" aria-hidden="true"></span> <span class="chip" aria-hidden="true">B</span></td><td><b>Who's who</b>: the lab's mark before the model (Meta for Llama, Mistral AI for Mistral) and a tile for the chip. Hover a mark to see the lab name.</td></tr>
+</table>
+</div>
+</section>
+
+<section aria-labelledby="runs">
+<div class="screen-head"><h2 id="runs">Runs</h2><a class="open" href="screens/Main.dc.html">Open Runs</a></div>
+<p>Your team's benchmark runs: the one running now, the queue, and everything finished this week.</p>
+<figure><a href="screens/Main.dc.html"><img src="guide/main.png" alt="Runs screen: a live run card at the top, then a table of runs with status, latency and cost" loading="lazy"></a><figcaption>Runs, with a live run at 70% and a shaded table.</figcaption></figure>
+<div class="cols">
+<div><h3>What you see</h3><ul>
+<li>The <b>live run card</b>: progress, time left, and the partial result with its margin (±), which narrows as the run settles.</li>
+<li>When the run ends, its <b>main bottleneck</b> in one sentence, with <b>See why</b>.</li>
+<li>The <b>table</b>: workload, chip, status, latency and cost per run, measured and projected side by side but clearly marked.</li>
+</ul></div>
+<div><h3>What you can do</h3><ul>
+<li>Open any run by its name.</li>
+<li>Tick <b>2 measured runs</b>, then <b>Compare 2 runs</b>. The hint under the button says what's missing.</li>
+<li>Start a <b>New run</b> (goes to Upload).</li>
+<li>Filter by status or source (static in the concept).</li>
+</ul></div>
+</div>
+<p class="why"><b>Why:</b> the shading lets your eye find the slow and expensive rows before reading a number. The status verbs make waiting feel shorter, because you can see progress.</p>
+</section>
+
+<section aria-labelledby="run-detail">
+<div class="screen-head"><h2 id="run-detail">Run detail</h2><a class="open" href="screens/Run.dc.html">Open Run detail</a></div>
+<p>One finished run, explained: what slowed it down, how it compares with other chips, and what to try next.</p>
+<figure><a href="screens/Run.dc.html"><img src="guide/run.png" alt="Run detail: main bottleneck card, four key numbers, a bar showing where time goes, other chips and the What-if panel" loading="lazy"></a><figcaption>Run #412: decode is memory-bound.</figcaption></figure>
+<div class="cols">
+<div><h3>What you see</h3><ul>
+<li><b>Main bottleneck</b> first, in plain words.</li>
+<li>Four key numbers: throughput, latency, cost, power.</li>
+<li><b>Where time goes</b>, per request: compute, memory, chip-to-chip communication, idle.</li>
+<li><b>Same workload, other chips</b>, on one scale, in one neutral colour; only your run is highlighted.</li>
+</ul></div>
+<div><h3>What you can do</h3><ul>
+<li><b>Try a fix in What-if</b>: move the batch size or change the KV cache precision and see a projected latency next to the measured one.</li>
+<li><b>Queue a real run with these settings</b> to turn the projection into a measurement. It shows up in Runs as "New · from What-if".</li>
+<li>Open the full trace timeline.</li>
+</ul></div>
+</div>
+<p class="why"><b>Why:</b> a projection is a guess until it's measured. What-if makes guessing cheap and keeps the step to a real run one click away.</p>
+</section>
+
+<section aria-labelledby="find-hardware">
+<div class="screen-head"><h2 id="find-hardware">Find hardware</h2><a class="open" href="screens/Compare.dc.html">Open Find hardware</a></div>
+<p>Say what you need (model, latency target, peak traffic, what to optimise for) and get a ranked answer.</p>
+<figure><a href="screens/Compare.dc.html"><img src="guide/compare.png" alt="Find hardware: a form, a recommendation sentence, two ranked measured setups and a separate projected one" loading="lazy"></a><figcaption>The recommendation comes first; the evidence follows.</figcaption></figure>
+<div class="cols">
+<div><h3>What you see</h3><ul>
+<li>A <b>recommendation</b> in one sentence, with the numbers behind it and what it's based on.</li>
+<li><b>Measured setups that meet your target</b>, ranked, each with a bar against your target line.</li>
+<li>The setups that miss the target, folded away.</li>
+<li><b>Projected</b> setups (hardware that doesn't exist yet) in a separate dashed section.</li>
+</ul></div>
+<div><h3>What you can do</h3><ul>
+<li>Change the inputs and <b>Rank setups</b> (static in the concept).</li>
+<li><b>See why</b> on a setup opens its run.</li>
+<li>Upload your own checkpoint to test your model.</li>
+</ul></div>
+</div>
+<p class="why"><b>Why:</b> people come with a question ("which chip?"), so the screen answers it first. It also says what the evidence can't settle, so trust matches what was measured.</p>
+</section>
+
+<section aria-labelledby="compare-runs">
+<div class="screen-head"><h2 id="compare-runs">Compare 2 runs</h2><a class="open" href="screens/Diff.dc.html">Open Compare</a></div>
+<p>Two measured runs side by side, to see what changed and why.</p>
+<figure><a href="screens/Diff.dc.html"><img src="guide/diff.png" alt="Compare 2 runs: a summary sentence, paired bars per metric, a settings table and where decode time goes" loading="lazy"></a><figcaption>Run #412 on Chip B against #409 on Chip A.</figcaption></figure>
+<div class="cols">
+<div><h3>What you see</h3><ul>
+<li><b>In short</b>: who is faster and cheaper, by how much, and where the gap comes from.</li>
+<li>Each metric as two bars on one scale, with the difference in words ("15% faster").</li>
+<li>A settings table; settings that differ are in bold.</li>
+<li>Where decode time goes, for both runs.</li>
+</ul></div>
+<div><h3>What you can do</h3><ul>
+<li>Pick the two runs, or <b>Swap</b> them.</li>
+<li>Open either run.</li>
+</ul></div>
+</div>
+<p class="why"><b>Why:</b> only measured runs can be compared here. Projected results go to Find hardware, so a guess is never set against a measurement.</p>
+</section>
+
+<section aria-labelledby="upload">
+<div class="screen-head"><h2 id="upload">Upload a checkpoint</h2><a class="open" href="screens/Upload.dc.html">Open Upload</a></div>
+<p>Benchmark your own model. Step 1 of 4: the checkpoint, then workload settings, hardware, and review.</p>
+<figure><a href="screens/Upload.dc.html"><img src="guide/upload.png" alt="Upload a checkpoint: file picker, where your weights go, who can open them and when they're deleted" loading="lazy"></a><figcaption>Where your weights go, before anything is sent.</figcaption></figure>
+<div class="cols">
+<div><h3>What you see</h3><ul>
+<li><b>Stored</b>: where (EU, Belgium), encrypted, never used for training or other customers' runs.</li>
+<li><b>Who can open it</b>: only you, or you and your team.</li>
+<li><b>Deleted on</b>: an actual date, with a reminder the day before and a deletion receipt.</li>
+</ul></div>
+<div><h3>What you can do</h3><ul>
+<li>Choose a file, or use a sample checkpoint.</li>
+<li>Pick who can open it and how long to keep it.</li>
+<li>Confirm and <b>Upload checkpoint</b>. The button says what's still missing.</li>
+</ul></div>
+</div>
+<p class="why"><b>Why:</b> model weights are a company's crown jewels. Showing storage, access and deletion as plain facts before upload answers the question people ask first. The policy is a sample, to confirm with imec.</p>
+</section>
+
+<section aria-labelledby="trace">
+<div class="screen-head"><h2 id="trace">Trace timeline</h2><a class="open" href="screens/Trace.dc.html">Open Trace</a></div>
+<p>One request from run #412, step by step on all 8 chips, for when you need the evidence behind the bottleneck.</p>
+<figure><a href="screens/Trace.dc.html"><img src="guide/trace.png" alt="Trace timeline: a bottleneck sentence, a zoomable timeline with one row per chip, and a per-chip table" loading="lazy"></a><figcaption>Every decode step waits on memory, on every chip.</figcaption></figure>
+<div class="cols">
+<div><h3>What you see</h3><ul>
+<li>The bottleneck in one sentence, then the timeline that proves it.</li>
+<li>One row per chip; orange is memory wait.</li>
+<li>The same data as a table, per chip.</li>
+</ul></div>
+<div><h3>What you can do</h3><ul>
+<li>Switch between <b>Prefill</b> and <b>Decode</b>.</li>
+<li>Zoom in and out, <b>Zoom to the memory wait</b>, or <b>Fit</b>.</li>
+</ul></div>
+</div>
+<p class="why"><b>Why:</b> experts want proof, newcomers want the answer. The sentence serves one, the timeline the other, and the table serves anyone who can't read the colours.</p>
+</section>
+
+<section aria-labelledby="limits">
+<h2 id="limits">What's not built</h2>
+<ul>
+<li><b>Workloads</b> and <b>Hardware bench</b> in the menu are placeholders.</li>
+<li>Filters, the Find hardware form and the run pickers don't recalculate; the data is fixed sample data.</li>
+<li>What-if projections follow a simple sample rule, not the kelis model.</li>
+<li>Upload stops at step 1; the storage policy is a sample to confirm with imec.</li>
+</ul>
+</section>
+
+<footer>
+<p>Concept by Marc Vidal Moreno, November 2026 · sample data · not an imec product.</p>
+</footer>
+</main>
+</div>
+</body>
+</html>

@@ -4,6 +4,7 @@
 // script) and only swaps each screen's markup, so the loader and the shared assets stay as exported.
 // --copy also writes it into the resume repo's imec prep folder (path in RESUME_PREP below).
 import fs from 'node:fs';
+import path from 'node:path';
 import { block, setBlock, decode, encode, jsonForScript, stripDev, SCREENS } from './lib.mjs';
 
 const RESUME_PREP = 'C:/Users/mvidalmoreno/Projects/resume/offers/2026-11-05-ai-inference-frontend-ux-freelance-leuven/prep/workload-studio-prototype.html';
@@ -36,4 +37,14 @@ console.log('dist/workload-studio-prototype.html', Math.round(outer.length / 102
 if (process.argv.includes('--copy')) {
   fs.writeFileSync(RESUME_PREP, outer);
   console.log('copied to', RESUME_PREP);
+  // The guide too: its screen links point at the one-file prototype, screenshots go in a folder next to it.
+  const prep = path.dirname(RESUME_PREP);
+  const guide = fs.readFileSync('guide.html', 'utf8')
+    .replace(/href="screens\/[A-Za-z]+\.dc\.html"/g, 'href="workload-studio-prototype.html" target="_blank" rel="noopener"')
+    .replace(/href="board\.html"/g, 'href="workload-studio-prototype.html" target="_blank" rel="noopener"')
+    .replace(/src="guide\//g, 'src="workload-studio-guide/');
+  fs.writeFileSync(path.join(prep, 'workload-studio-guide.html'), guide);
+  fs.mkdirSync(path.join(prep, 'workload-studio-guide'), { recursive: true });
+  for (const f of fs.readdirSync('guide')) fs.copyFileSync(path.join('guide', f), path.join(prep, 'workload-studio-guide', f));
+  console.log('guide copied to', path.join(prep, 'workload-studio-guide.html'));
 }
