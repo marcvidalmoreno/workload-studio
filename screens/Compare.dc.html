@@ -266,6 +266,9 @@ body{margin:0}
 a{color:#1F4FD1}a:hover{color:#163A9C}
 .hatch{background:repeating-linear-gradient(135deg,#6B6B66 0 2px,#FFFFFF 2px 5px)}
 .num{font-variant-numeric:tabular-nums}
+.chip{display:inline-flex;align-items:center;justify-content:center;flex:none;min-width:22px;height:22px;padding:0 4px;box-sizing:border-box;border:1px solid #CFCFC9;border-radius:5px;background:#FFFFFF;font-size:11px;font-weight:600;color:#3A3A37}
+.chip-future{border-style:dashed;color:#5F5F5A}
+.who{display:inline-flex;align-items:center;gap:8px}
 </style>
 </helmet>
 <div style="min-height: 100vh; display: flex; flex-wrap: wrap; background: #F6F6F4; color: #1B1B1A; font-family: Inter, system-ui, sans-serif; font-size: 14px; line-height: 1.45">
@@ -309,13 +312,23 @@ a{color:#1F4FD1}a:hover{color:#163A9C}
 </form>
 <p style="margin: -12px 0 0; font-size: 13px; color: #5F5F5A">Testing your own model? <a href="Upload.dc.html">Upload a checkpoint</a>. You see where it’s stored and when it’s deleted before anything is sent.</p>
 
+<section aria-label="Recommendation" style="background: #FFFFFF; border: 1px solid #E4E4E0; border-left: 4px solid #1F4FD1; border-radius: 12px; padding: 20px 24px; display: flex; flex-direction: column; gap: 6px">
+<span style="font-size: 12px; font-weight: 600; color: #1F4FD1; letter-spacing: 0.04em">RECOMMENDATION</span>
+<p style="margin: 0; font-size: 18px; font-weight: 600; line-height: 1.35">Chip B × 8 is the cheapest setup that meets your 50 ms target.</p>
+<p class="num" style="margin: 0; color: #3A3A37">41 ms per token at $0.62 per 1M tokens, measured in run #412. Chip A × 8 also passes, for 15% more and with less headroom (48 ms).</p>
+<p style="margin: 4px 0 0; font-size: 13px; color: #5F5F5A; display: flex; flex-wrap: wrap; gap: 6px 16px">
+<span style="display: inline-flex; align-items: center; gap: 6px"><span aria-hidden="true" style="width: 10px; height: 10px; border-radius: 2px; background: #3A3A37"></span>Based on 2 measured runs, 1,000 requests each</span>
+<span style="display: inline-flex; align-items: center; gap: 6px"><span class="hatch" aria-hidden="true" style="width: 10px; height: 10px; border-radius: 2px; border: 1px solid #6B6B66; box-sizing: border-box"></span>A future chip may halve the cost: projected, not measured, so not ranked</span>
+</p>
+</section>
+
 <div style="display: flex; flex-direction: column; gap: 12px">
 <h2 style="margin: 0; font-size: 16px; font-weight: 600">2 measured setups meet your target</h2>
 
 <article style="background: #FFFFFF; border: 2px solid #1F4FD1; border-radius: 12px; padding: 20px 24px; display: grid; grid-template-columns: 40px minmax(220px, 1.2fr) minmax(220px, 1.5fr) 120px 100px; gap: 20px; align-items: center">
 <span class="num" style="font-size: 22px; font-weight: 600; color: #1F4FD1">1</span>
 <div style="display: flex; flex-direction: column; gap: 2px">
-<span style="font-weight: 600">Chip B × 8 · FP8 · batch 32</span>
+<span class="who" style="font-weight: 600"><span class="chip" aria-hidden="true">B</span>Chip B × 8 · FP8 · batch 32</span>
 <span style="font-size: 12px; color: #5F5F5A; display: inline-flex; align-items: center; gap: 6px"><span aria-hidden="true" style="width: 10px; height: 10px; border-radius: 2px; background: #3A3A37"></span>Measured · run #412</span>
 </div>
 <div style="display: flex; flex-direction: column; gap: 6px">
@@ -335,7 +348,7 @@ a{color:#1F4FD1}a:hover{color:#163A9C}
 <article style="background: #FFFFFF; border: 1px solid #E4E4E0; border-radius: 12px; padding: 20px 24px; display: grid; grid-template-columns: 40px minmax(220px, 1.2fr) minmax(220px, 1.5fr) 120px 100px; gap: 20px; align-items: center">
 <span class="num" style="font-size: 22px; font-weight: 600; color: #5F5F5A">2</span>
 <div style="display: flex; flex-direction: column; gap: 2px">
-<span style="font-weight: 600">Chip A × 8 · FP8 · batch 32</span>
+<span class="who" style="font-weight: 600"><span class="chip" aria-hidden="true">A</span>Chip A × 8 · FP8 · batch 32</span>
 <span style="font-size: 12px; color: #5F5F5A; display: inline-flex; align-items: center; gap: 6px"><span aria-hidden="true" style="width: 10px; height: 10px; border-radius: 2px; background: #3A3A37"></span>Measured · run #409</span>
 </div>
 <div style="display: flex; flex-direction: column; gap: 6px">
@@ -364,7 +377,7 @@ a{color:#1F4FD1}a:hover{color:#163A9C}
 <article style="background: #FFFFFF; border: 1px dashed #8A8A84; border-radius: 12px; padding: 20px 24px; display: grid; grid-template-columns: 40px minmax(220px, 1.2fr) minmax(220px, 1.5fr) 120px 100px; gap: 20px; align-items: center">
 <span aria-hidden="true" style="font-size: 22px; color: #8A8A84">~</span>
 <div style="display: flex; flex-direction: column; gap: 2px">
-<span style="font-weight: 600">Future chip (A10 node) × 4 · FP8</span>
+<span class="who" style="font-weight: 600"><span class="chip chip-future" aria-hidden="true">A10</span>Future chip (A10 node) × 4 · FP8</span>
 <span style="font-size: 12px; color: #5F5F5A; display: inline-flex; align-items: center; gap: 6px"><span class="hatch" aria-hidden="true" style="width: 10px; height: 10px; border-radius: 2px; border: 1px solid #6B6B66; box-sizing: border-box"></span>Projected · kelis model</span>
 </div>
 <div style="display: flex; flex-direction: column; gap: 6px">
