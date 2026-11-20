@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html lang="en"><head><!--dev-resources--><script>window.__resources = {"https://cdn.jsdelivr.net/npm/react@18.3.1/umd/react.production.min.js":"../shared/react.production.min.js","https://cdn.jsdelivr.net/npm/react-dom@18.3.1/umd/react-dom.production.min.js":"../shared/react-dom.production.min.js"};</script><!--/dev-resources-->
+<meta charset="utf-8">
+<title>Runs — Workload Studio concept</title>
+<script src="../shared/dc-runtime.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<style>/* cyrillic-ext */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/inter/v20/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa2JL7SUc.woff2) format('woff2');
+  unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
+}
+/* cyrillic */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/inter/v20/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa0ZL7SUc.woff2) format('woff2');
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+/* greek-ext */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/inter/v20/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa2ZL7SUc.woff2) format('woff2');
+  unicode-range: U+1F00-1FFF;
+}
+/* greek */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/inter/v20/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1pL7SUc.woff2) format('woff2');
+  unicode-range: U+0370-0377, U+037A-037F, U+0384-038A, U+038C, U+038E-03A1, U+03A3-03FF;
+}
+/* vietnamese */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/inter/v20/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa2pL7SUc.woff2) format('woff2');
+  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/inter/v20/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa25L7SUc.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("../shared/inter.woff2") format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* cyrillic-ext */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/inter/v20/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa2JL7SUc.woff2) format('woff2');
+  unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
+}
+/* cyrillic */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/inter/v20/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa0ZL7SUc.woff2) format('woff2');
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+/* greek-ext */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/inter/v20/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa2ZL7SUc.woff2) format('woff2');
+  unicode-range: U+1F00-1FFF;
+}
+/* greek */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/inter/v20/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1pL7SUc.woff2) format('woff2');
+  unicode-range: U+0370-0377, U+037A-037F, U+0384-038A, U+038C, U+038E-03A1, U+03A3-03FF;
+}
+/* vietnamese */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/inter/v20/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa2pL7SUc.woff2) format('woff2');
+  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/inter/v20/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa25L7SUc.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("../shared/inter.woff2") format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* cyrillic-ext */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/inter/v20/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa2JL7SUc.woff2) format('woff2');
+  unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
+}
+/* cyrillic */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/inter/v20/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa0ZL7SUc.woff2) format('woff2');
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+/* greek-ext */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/inter/v20/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa2ZL7SUc.woff2) format('woff2');
+  unicode-range: U+1F00-1FFF;
+}
+/* greek */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/inter/v20/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1pL7SUc.woff2) format('woff2');
+  unicode-range: U+0370-0377, U+037A-037F, U+0384-038A, U+038C, U+038E-03A1, U+03A3-03FF;
+}
+/* vietnamese */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/inter/v20/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa2pL7SUc.woff2) format('woff2');
+  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/inter/v20/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa25L7SUc.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("../shared/inter.woff2") format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* cyrillic-ext */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/inter/v20/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa2JL7SUc.woff2) format('woff2');
+  unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
+}
+/* cyrillic */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/inter/v20/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa0ZL7SUc.woff2) format('woff2');
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+/* greek-ext */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/inter/v20/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa2ZL7SUc.woff2) format('woff2');
+  unicode-range: U+1F00-1FFF;
+}
+/* greek */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/inter/v20/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1pL7SUc.woff2) format('woff2');
+  unicode-range: U+0370-0377, U+037A-037F, U+0384-038A, U+038C, U+038E-03A1, U+03A3-03FF;
+}
+/* vietnamese */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/inter/v20/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa2pL7SUc.woff2) format('woff2');
+  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/inter/v20/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa25L7SUc.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("../shared/inter.woff2") format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+</style>
+<style>
+body{margin:0}
+a{color:#1F4FD1}a:hover{color:#163A9C}
+.hatch{background:repeating-linear-gradient(135deg,#6B6B66 0 2px,transparent 2px 5px)}
+.num{font-variant-numeric:tabular-nums}
+.prog{transition:width 400ms linear, background-color 300ms ease-out}
+@media (prefers-reduced-motion: reduce){.prog{transition:none}}
+</style>
+</helmet>
+<div style="min-height: 100vh; display: flex; flex-wrap: wrap; background: #F6F6F4; color: #1B1B1A; font-family: Inter, system-ui, sans-serif; font-size: 14px; line-height: 1.45">
+
+<nav aria-label="Main" style="flex: 1 1 200px; box-sizing: border-box; padding: 24px 16px; border-right: 1px solid #E4E4E0; background: #FFFFFF; display: flex; flex-direction: column; gap: 4px">
+<div style="padding: 0 12px 20px; display: flex; flex-direction: column; gap: 2px">
+<span style="font-size: 12px; color: #5F5F5A; letter-spacing: 0.04em">aistack</span>
+<span style="font-size: 16px; font-weight: 600">Workload Studio</span>
+</div>
+<a href="Main.dc.html" aria-current="page" style="padding: 10px 12px; border-radius: 8px; background: #EEF1FB; color: #1F4FD1; font-weight: 600; text-decoration: none">Runs</a>
+<a href="Run.dc.html" style="padding: 10px 12px; border-radius: 8px; color: #1B1B1A; text-decoration: none">Run detail</a>
+<a href="Compare.dc.html" style="padding: 10px 12px; border-radius: 8px; color: #1B1B1A; text-decoration: none">Find hardware</a>
+<a href="#" style="padding: 10px 12px; border-radius: 8px; color: #1B1B1A; text-decoration: none">Workloads</a>
+<a href="#" style="padding: 10px 12px; border-radius: 8px; color: #1B1B1A; text-decoration: none">Hardware bench</a>
+<p style="margin: auto 12px 0; padding-top: 24px; font-size: 12px; color: #5F5F5A">Concept mockup · sample data · not an imec product</p>
+</nav>
+
+<main style="flex: 999 1 560px; min-width: 0; box-sizing: border-box; padding: 32px 40px 48px; display: flex; flex-direction: column; gap: 24px; max-width: 1240px">
+
+<div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px">
+<div style="display: flex; flex-direction: column; gap: 4px">
+<h1 style="margin: 0; font-size: 28px; font-weight: 600; letter-spacing: -0.01em">Runs</h1>
+<p style="margin: 0; color: #5F5F5A">{{summary}}</p>
+</div>
+<a href="Upload.dc.html" style="min-height: 44px; display: inline-flex; align-items: center; padding: 0 20px; border-radius: 8px; background: #1F4FD1; color: #FFFFFF; font-weight: 600; text-decoration: none">New run</a>
+</div>
+
+<section aria-label="{{cardLabel}}" style="background: #FFFFFF; border: 1px solid #E4E4E0; border-radius: 12px; padding: 20px 24px; display: flex; flex-direction: column; gap: 12px">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px">
+<span style="font-weight: 600">{{cardTitle}} · Llama 3 70B on Chip B · FP8 · batch 32</span>
+<span class="num" style="color: #5F5F5A">{{requestsText}}</span>
+</div>
+<div role="progressbar" aria-valuenow="{{pct}}" aria-valuemin="0" aria-valuemax="100" aria-label="Run progress" style="height: 6px; border-radius: 3px; background: #ECECE8; overflow: hidden">
+<div class="prog" style="width: {{pct}}%; height: 100%; background: {{barColor}}"></div>
+</div>
+
+<sc-if value="{{running}}" hint-placeholder-val="{{ true }}">
+<p style="margin: 0; color: #5F5F5A">Partial result so far: <strong class="num" style="color: #1B1B1A">{{latPartial}} ms per token</strong> (p50, ±{{ci}} ms), stable for the last {{stableMin}} min. <a href="Run.dc.html">Open live trace</a></p>
+</sc-if>
+
+<div aria-live="polite">
+<sc-if value="{{done}}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; padding-top: 4px">
+<div style="display: flex; flex-direction: column; gap: 4px; flex: 1 1 420px">
+<span style="font-size: 12px; font-weight: 600; color: #B4460C; letter-spacing: 0.04em">MAIN BOTTLENECK</span>
+<p style="margin: 0; font-size: 16px; font-weight: 600">Decode is memory-bound: 62% of decode time waits on memory.</p>
+<p class="num" style="margin: 0; color: #5F5F5A">Final: 41 ms per token (p50) · $0.62 per 1M tokens · 2,340 tokens/s</p>
+</div>
+<a href="Run.dc.html" style="min-height: 44px; display: inline-flex; align-items: center; padding: 0 18px; border-radius: 8px; background: #1F4FD1; color: #FFFFFF; font-weight: 600; text-decoration: none">See why</a>
+</div>
+</sc-if>
+</div>
+</section>
+
+<div style="display: flex; flex-wrap: wrap; gap: 12px; align-items: flex-end">
+<label style="display: flex; flex-direction: column; gap: 4px; flex: 1 1 260px; font-size: 12px; color: #5F5F5A">Search runs
+<input type="search" placeholder="Model, chip or tag" style="min-height: 40px; padding: 0 12px; border: 1px solid #D6D6D1; border-radius: 8px; font: inherit; font-size: 14px; background: #FFFFFF"></label>
+<label style="display: flex; flex-direction: column; gap: 4px; flex: 0 1 180px; font-size: 12px; color: #5F5F5A">Status
+<sc-raw-select style="min-height: 40px; padding: 0 10px; border: 1px solid #D6D6D1; border-radius: 8px; font: inherit; font-size: 14px; background: #FFFFFF"><option>All</option><option>Running</option><option>Done</option><option>Queued</option></sc-raw-select></label>
+<label style="display: flex; flex-direction: column; gap: 4px; flex: 0 1 180px; font-size: 12px; color: #5F5F5A">Source
+<sc-raw-select style="min-height: 40px; padding: 0 10px; border: 1px solid #D6D6D1; border-radius: 8px; font: inherit; font-size: 14px; background: #FFFFFF"><option>Measured and projected</option><option>Measured only</option><option>Projected only</option></sc-raw-select></label>
+<div style="display: flex; flex-direction: column; gap: 4px; align-items: flex-start">
+<sc-if value="{{canCompare}}" hint-placeholder-val="{{ false }}">
+<a href="Diff.dc.html" style="min-height: 44px; box-sizing: border-box; display: inline-flex; align-items: center; padding: 0 16px; border: 1px solid #1F4FD1; border-radius: 8px; background: #1F4FD1; color: #FFFFFF; font-weight: 600; text-decoration: none">Compare 2 runs</a>
+</sc-if>
+<sc-if value="{{cannotCompare}}" hint-placeholder-val="{{ true }}">
+<button type="button" disabled="" aria-describedby="compare-hint" style="min-height: 44px; padding: 0 16px; border: 1px solid #CFCFC9; border-radius: 8px; background: #FFFFFF; color: #5F5F5A; font: inherit; font-weight: 600; cursor: not-allowed">Compare 2 runs</button>
+</sc-if>
+</div>
+</div>
+<p id="compare-hint" aria-live="polite" class="num" style="margin: -12px 0 0; font-size: 12px; color: #5F5F5A; text-align: right">{{compareHint}}</p>
+
+<div style="background: #FFFFFF; border: 1px solid #E4E4E0; border-radius: 12px; overflow-x: auto">
+<sc-raw-table style="width: 100%; min-width: 860px; border-collapse: collapse; text-align: left">
+<sc-raw-thead>
+<sc-raw-tr style="font-size: 12px; color: #5F5F5A">
+<sc-raw-th scope="col" style="padding: 12px 16px; font-weight: 500; border-bottom: 1px solid #E4E4E0; width: 40px"><span style="position: absolute; left: -9999px">Select</span></sc-raw-th>
+<sc-raw-th scope="col" style="padding: 12px 8px; font-weight: 500; border-bottom: 1px solid #E4E4E0">Workload</sc-raw-th>
+<sc-raw-th scope="col" style="padding: 12px 8px; font-weight: 500; border-bottom: 1px solid #E4E4E0">Hardware</sc-raw-th>
+<sc-raw-th scope="col" style="padding: 12px 8px; font-weight: 500; border-bottom: 1px solid #E4E4E0">Status</sc-raw-th>
+<sc-raw-th scope="col" style="padding: 12px 8px; font-weight: 500; border-bottom: 1px solid #E4E4E0; text-align: right">Latency p50 / token</sc-raw-th>
+<sc-raw-th scope="col" style="padding: 12px 8px; font-weight: 500; border-bottom: 1px solid #E4E4E0; text-align: right">Cost / 1M tokens</sc-raw-th>
+<sc-raw-th scope="col" style="padding: 12px 16px; font-weight: 500; border-bottom: 1px solid #E4E4E0">Source</sc-raw-th>
+</sc-raw-tr>
+</sc-raw-thead>
+<sc-raw-tbody>
+<sc-raw-tr>
+<sc-raw-td style="padding: 14px 16px; border-bottom: 1px solid #ECECE8"><input type="checkbox" disabled="" aria-label="Select run 413 (available when done)" style="width: 18px; height: 18px"></sc-raw-td>
+<sc-raw-td style="padding: 14px 8px; border-bottom: 1px solid #ECECE8"><span style="display: inline-flex; flex-wrap: wrap; align-items: center; gap: 8px"><a href="Run.dc.html" style="font-weight: 600; text-decoration: none">Llama 3 70B · FP8 · batch 64 · KV FP8</a><span style="font-size: 12px; color: #3A3A37; border: 1px solid #CFCFC9; border-radius: 4px; padding: 0 6px">New · from What-if</span></span></sc-raw-td>
+<sc-raw-td style="padding: 14px 8px; border-bottom: 1px solid #ECECE8">Chip B × 8</sc-raw-td>
+<sc-raw-td class="num" style="padding: 14px 8px; border-bottom: 1px solid #ECECE8; color: {{q.color}}; font-weight: {{q.weight}}">{{q.status}}</sc-raw-td>
+<sc-raw-td class="num" style="padding: 14px 8px; border-bottom: 1px solid #ECECE8; text-align: right">{{q.lat}} <span style="color: #5F5F5A">{{q.latNote}}</span></sc-raw-td>
+<sc-raw-td class="num" style="padding: 14px 8px; border-bottom: 1px solid #ECECE8; text-align: right; color: {{q.costColor}}">{{q.cost}}</sc-raw-td>
+<sc-raw-td style="padding: 14px 16px; border-bottom: 1px solid #ECECE8">
+<sc-if value="{{q.measured}}" hint-placeholder-val="{{ false }}"><span style="display: inline-flex; align-items: center; gap: 8px"><span aria-hidden="true" style="width: 10px; height: 10px; border-radius: 2px; background: #3A3A37"></span>Measured</span></sc-if>
+<sc-if value="{{q.notYet}}" hint-placeholder-val="{{ true }}"><span style="color: #5F5F5A">—</span></sc-if>
+</sc-raw-td>
+</sc-raw-tr>
+<sc-raw-tr style="background: #FAFAF8">
+<sc-raw-td style="padding: 14px 16px; border-bottom: 1px solid #ECECE8"><input type="checkbox" checked="{{rows.r412.on}}" sc-camel-on-change="{{rows.r412.toggle}}" aria-label="Select run 412" style="width: 18px; height: 18px"></sc-raw-td>
+<sc-raw-td style="padding: 14px 8px; border-bottom: 1px solid #ECECE8"><a href="Run.dc.html" style="font-weight: 600; text-decoration: none">Llama 3 70B · FP8 · batch 32</a></sc-raw-td>
+<sc-raw-td style="padding: 14px 8px; border-bottom: 1px solid #ECECE8">Chip B × 8</sc-raw-td>
+<sc-raw-td class="num" style="padding: 14px 8px; border-bottom: 1px solid #ECECE8; color: {{statusColor}}; font-weight: {{statusWeight}}">{{statusText}}</sc-raw-td>
+<sc-raw-td class="num" style="padding: 14px 8px; border-bottom: 1px solid #ECECE8; text-align: right">{{latText}} <span style="color: #5F5F5A">{{latNote}}</span></sc-raw-td>
+<sc-raw-td class="num" style="padding: 14px 8px; border-bottom: 1px solid #ECECE8; text-align: right">$0.62</sc-raw-td>
+<sc-raw-td style="padding: 14px 16px; border-bottom: 1px solid #ECECE8"><span style="display: inline-flex; align-items: center; gap: 8px"><span aria-hidden="true" style="width: 10px; height: 10px; border-radius: 2px; background: #3A3A37"></span>Measured</span></sc-raw-td>
+</sc-raw-tr>
+<sc-raw-tr>
+<sc-raw-td style="padding: 14px 16px; border-bottom: 1px solid #ECECE8"><input type="checkbox" checked="{{rows.r409.on}}" sc-camel-on-change="{{rows.r409.toggle}}" aria-label="Select run 409" style="width: 18px; height: 18px"></sc-raw-td>
+<sc-raw-td style="padding: 14px 8px; border-bottom: 1px solid #ECECE8"><a href="Run.dc.html" style="font-weight: 600; text-decoration: none">Llama 3 70B · FP8 · batch 32</a></sc-raw-td>
+<sc-raw-td style="padding: 14px 8px; border-bottom: 1px solid #ECECE8">Chip A × 8</sc-raw-td>
+<sc-raw-td style="padding: 14px 8px; border-bottom: 1px solid #ECECE8">Done</sc-raw-td>
+<sc-raw-td class="num" style="padding: 14px 8px; border-bottom: 1px solid #ECECE8; text-align: right">48 ms</sc-raw-td>
+<sc-raw-td class="num" style="padding: 14px 8px; border-bottom: 1px solid #ECECE8; text-align: right">$0.71</sc-raw-td>
+<sc-raw-td style="padding: 14px 16px; border-bottom: 1px solid #ECECE8"><span style="display: inline-flex; align-items: center; gap: 8px"><span aria-hidden="true" style="width: 10px; height: 10px; border-radius: 2px; background: #3A3A37"></span>Measured</span></sc-raw-td>
+</sc-raw-tr>
+<sc-raw-tr>
+<sc-raw-td style="padding: 14px 16px; border-bottom: 1px solid #ECECE8"><input type="checkbox" checked="{{rows.r405.on}}" sc-camel-on-change="{{rows.r405.toggle}}" aria-label="Select run 405" style="width: 18px; height: 18px"></sc-raw-td>
+<sc-raw-td style="padding: 14px 8px; border-bottom: 1px solid #ECECE8"><a href="Run.dc.html" style="font-weight: 600; text-decoration: none">Llama 3 70B · BF16 · batch 16</a></sc-raw-td>
+<sc-raw-td style="padding: 14px 8px; border-bottom: 1px solid #ECECE8">Chip C × 8</sc-raw-td>
+<sc-raw-td style="padding: 14px 8px; border-bottom: 1px solid #ECECE8">Done</sc-raw-td>
+<sc-raw-td class="num" style="padding: 14px 8px; border-bottom: 1px solid #ECECE8; text-align: right">55 ms</sc-raw-td>
+<sc-raw-td class="num" style="padding: 14px 8px; border-bottom: 1px solid #ECECE8; text-align: right">$0.94</sc-raw-td>
+<sc-raw-td style="padding: 14px 16px; border-bottom: 1px solid #ECECE8"><span style="display: inline-flex; align-items: center; gap: 8px"><span aria-hidden="true" style="width: 10px; height: 10px; border-radius: 2px; background: #3A3A37"></span>Measured</span></sc-raw-td>
+</sc-raw-tr>
+<sc-raw-tr>
+<sc-raw-td style="padding: 14px 16px; border-bottom: 1px solid #ECECE8"><input type="checkbox" checked="{{rows.r398.on}}" sc-camel-on-change="{{rows.r398.toggle}}" aria-label="Select run 398" style="width: 18px; height: 18px"></sc-raw-td>
+<sc-raw-td style="padding: 14px 8px; border-bottom: 1px solid #ECECE8"><a href="Run.dc.html" style="font-weight: 600; text-decoration: none">Mistral 7B · INT8 · batch 64</a></sc-raw-td>
+<sc-raw-td style="padding: 14px 8px; border-bottom: 1px solid #ECECE8">Chip B × 1</sc-raw-td>
+<sc-raw-td style="padding: 14px 8px; border-bottom: 1px solid #ECECE8">Done</sc-raw-td>
+<sc-raw-td class="num" style="padding: 14px 8px; border-bottom: 1px solid #ECECE8; text-align: right">9 ms</sc-raw-td>
+<sc-raw-td class="num" style="padding: 14px 8px; border-bottom: 1px solid #ECECE8; text-align: right">$0.08</sc-raw-td>
+<sc-raw-td style="padding: 14px 16px; border-bottom: 1px solid #ECECE8"><span style="display: inline-flex; align-items: center; gap: 8px"><span aria-hidden="true" style="width: 10px; height: 10px; border-radius: 2px; background: #3A3A37"></span>Measured</span></sc-raw-td>
+</sc-raw-tr>
+<sc-raw-tr>
+<sc-raw-td style="padding: 14px 16px; border-bottom: 1px solid #ECECE8"><input type="checkbox" checked="{{rows.p1.on}}" sc-camel-on-change="{{rows.p1.toggle}}" aria-label="Select projected run on future chip" style="width: 18px; height: 18px"></sc-raw-td>
+<sc-raw-td style="padding: 14px 8px; border-bottom: 1px solid #ECECE8"><a href="Run.dc.html" style="font-weight: 600; text-decoration: none">Llama 3 70B · FP8 · batch 32</a></sc-raw-td>
+<sc-raw-td style="padding: 14px 8px; border-bottom: 1px solid #ECECE8">Future chip (A10 node) × 4</sc-raw-td>
+<sc-raw-td style="padding: 14px 8px; border-bottom: 1px solid #ECECE8">Modeled</sc-raw-td>
+<sc-raw-td class="num" style="padding: 14px 8px; border-bottom: 1px solid #ECECE8; text-align: right">22 ms</sc-raw-td>
+<sc-raw-td class="num" style="padding: 14px 8px; border-bottom: 1px solid #ECECE8; text-align: right">$0.31</sc-raw-td>
+<sc-raw-td style="padding: 14px 16px; border-bottom: 1px solid #ECECE8"><span style="display: inline-flex; align-items: center; gap: 8px"><span class="hatch" aria-hidden="true" style="width: 10px; height: 10px; border-radius: 2px; border: 1px solid #6B6B66; box-sizing: border-box"></span>Projected · kelis</span></sc-raw-td>
+</sc-raw-tr>
+<sc-raw-tr>
+<sc-raw-td style="padding: 14px 16px"><input type="checkbox" disabled="" aria-label="Select run 6" style="width: 18px; height: 18px"></sc-raw-td>
+<sc-raw-td style="padding: 14px 8px; color: #5F5F5A">Llama 3 70B · FP8 · batch 64</sc-raw-td>
+<sc-raw-td style="padding: 14px 8px; color: #5F5F5A">Chip A × 8</sc-raw-td>
+<sc-raw-td style="padding: 14px 8px; color: #5F5F5A">Queued · 3rd in line</sc-raw-td>
+<sc-raw-td style="padding: 14px 8px; text-align: right; color: #5F5F5A">—</sc-raw-td>
+<sc-raw-td style="padding: 14px 8px; text-align: right; color: #5F5F5A">—</sc-raw-td>
+<sc-raw-td style="padding: 14px 16px; color: #5F5F5A">—</sc-raw-td>
+</sc-raw-tr>
+</sc-raw-tbody>
+</sc-raw-table>
+</div>
+
+<p style="margin: 0; font-size: 12px; color: #5F5F5A; display: flex; flex-wrap: wrap; gap: 20px">
+<span style="display: inline-flex; align-items: center; gap: 8px"><span aria-hidden="true" style="width: 10px; height: 10px; border-radius: 2px; background: #3A3A37"></span>Measured on real hardware (aistack bench)</span>
+<span style="display: inline-flex; align-items: center; gap: 8px"><span class="hatch" aria-hidden="true" style="width: 10px; height: 10px; border-radius: 2px; border: 1px solid #6B6B66; box-sizing: border-box"></span>Projected by a model (kelis), not measured</span>
+</p>
+
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script="" data-props="{&quot;demo&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;Animate&quot;,&quot;Freeze at 64%&quot;,&quot;Done&quot;],&quot;default&quot;:&quot;Animate&quot;,&quot;section&quot;:&quot;Live run demo&quot;},&quot;$preview&quot;:{&quot;width&quot;:1440,&quot;height&quot;:1120}}">
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { pct: 64, picked: [], q: 'queued', pct2: 0 };
+    this.timer = null;
+    this.timer2 = null;
+    this.wait = null;
+  }
+
+  toggle(id) {
+    var picked = this.state.picked.slice();
+    var i = picked.indexOf(id);
+    if (i >= 0) picked.splice(i, 1); else picked.push(id);
+    this.setState({ picked: picked });
+  }
+
+  demoMode() {
+    return this.props.demo ?? 'Animate';
+  }
+
+  // Demo pace: 1% every 400 ms, so 64% to 100% takes about 15 s.
+  // When #412 finishes, the queued #413 loads its weights (1.5 s) and runs at 1% every 150 ms.
+  start() {
+    var self = this;
+    this.stop();
+    this.setState({ pct: 64, q: 'queued', pct2: 0 });
+    if (this.demoMode() !== 'Animate') return;
+    this.timer = setInterval(function () {
+      var next = Math.min(100, self.state.pct + 1);
+      self.setState({ pct: next });
+      if (next >= 100) { self.stop(); self.startNext(); }
+    }, 400);
+  }
+
+  startNext() {
+    var self = this;
+    this.setState({ q: 'loading' });
+    this.wait = setTimeout(function () {
+      self.setState({ q: 'running', pct2: 0 });
+      self.timer2 = setInterval(function () {
+        var n = Math.min(100, self.state.pct2 + 1);
+        self.setState({ pct2: n, q: n >= 100 ? 'done' : 'running' });
+        if (n >= 100) { clearInterval(self.timer2); self.timer2 = null; }
+      }, 150);
+    }, 1500);
+  }
+
+  stop() {
+    if (this.timer) { clearInterval(this.timer); this.timer = null; }
+    if (this.timer2) { clearInterval(this.timer2); this.timer2 = null; }
+    if (this.wait) { clearTimeout(this.wait); this.wait = null; }
+  }
+
+  componentDidMount() { this.start(); }
+  componentWillUnmount() { this.stop(); }
+  componentDidUpdate(prevProps) {
+    if ((prevProps.demo ?? 'Animate') !== this.demoMode()) this.start();
+  }
+
+  renderVals() {
+    var mode = this.demoMode();
+    var pct = mode === 'Done' ? 100 : (mode === 'Freeze at 64%' ? 64 : this.state.pct);
+    var done = pct >= 100;
+    var requests = pct * 10;
+    var remaining = 1000 - requests;
+    var minLeft = remaining / 60; // sample pace: about 60 requests per minute
+
+    var timeLeft = minLeft < 1 ? 'less than a minute left' : 'about ' + Math.ceil(minLeft) + ' min left';
+    // Partial p50 jitters a little early on and settles on the final 41 ms.
+    var settle = (100 - pct) / 36;
+    var lat = 41 + settle * 0.7 * ((pct % 3) - 1);
+    var ci = 0.3 + settle * 1.5;
+    var stableMin = 3 + Math.floor((requests - 640) / 60);
+
+    // Selection for "Compare 2 runs": only measured runs can be diffed.
+    var self = this;
+    var picked = this.state.picked;
+    var rows = {};
+    ['r412', 'r409', 'r405', 'r398', 'p1'].forEach(function (id) {
+      rows[id] = { on: picked.indexOf(id) >= 0, toggle: function () { self.toggle(id); } };
+    });
+    var n = picked.length;
+    var hasProjected = picked.indexOf('p1') >= 0;
+    var canCompare = n === 2 && !hasProjected;
+    var compareHint;
+    if (hasProjected) compareHint = 'Pick measured runs only. Projected runs are compared in Find hardware.';
+    else if (n === 0) compareHint = 'Select 2 runs to compare them side by side.';
+    else if (n === 1) compareHint = '1 selected · pick 1 more.';
+    else if (n === 2) compareHint = '2 selected · ready to compare.';
+    else compareHint = n + ' selected · compare works with exactly 2.';
+
+    // Run #413, queued from What-if (batch 64, KV FP8). Projected ~31 ms; measured lands at 32.
+    var qs = mode === 'Done' ? 'running' : (mode === 'Freeze at 64%' ? 'queued' : this.state.q);
+    var p2 = mode === 'Done' ? 12 : this.state.pct2;
+    var settle2 = (100 - p2) / 100;
+    var lat2 = 32 + settle2 * 1.4 * ((p2 % 3) - 1);
+    var q = {
+      status: qs === 'queued' ? 'Queued · next on Chip B' : qs === 'loading' ? 'Starting · loading weights' : qs === 'running' ? 'Running · ' + p2 + '%' : 'Done · just now',
+      color: (qs === 'running' || qs === 'loading') ? '#1F4FD1' : (qs === 'done' ? '#1B1B1A' : '#5F5F5A'),
+      weight: (qs === 'running' || qs === 'loading') ? 500 : 400,
+      lat: qs === 'done' ? '32 ms' : (qs === 'running' && p2 >= 5 ? lat2.toFixed(1) + ' ms' : '—'),
+      latNote: qs === 'done' ? '(projected ~31)' : (qs === 'running' && p2 >= 5 ? '(partial)' : ''),
+      cost: qs === 'done' ? '$0.49' : '—',
+      costColor: qs === 'done' ? '#1B1B1A' : '#5F5F5A',
+      measured: qs === 'running' || qs === 'done',
+      notYet: qs === 'queued' || qs === 'loading'
+    };
+    var runningCount = (done ? 0 : 1) + ((qs === 'running' || qs === 'loading') ? 1 : 0);
+    var queuedCount = 1 + (qs === 'queued' ? 1 : 0);
+    var summary = '7 runs this week · ' + (runningCount ? runningCount + ' running · ' : '') + queuedCount + ' queued';
+
+    return {
+      rows: rows,
+      canCompare: canCompare,
+      cannotCompare: !canCompare,
+      compareHint: compareHint,
+      pct: pct,
+      running: !done,
+      done: done,
+      summary: summary,
+      q: q,
+      cardLabel: done ? 'Run finished' : 'Running now',
+      cardTitle: done ? 'Done' : 'Running now',
+      requestsText: done
+        ? '1,000 of 1,000 requests · finished just now'
+        : requests.toLocaleString('en-US') + ' of 1,000 requests · ' + timeLeft,
+      barColor: done ? '#3A3A37' : '#1F4FD1',
+      latPartial: lat.toFixed(1),
+      ci: ci.toFixed(1),
+      stableMin: stableMin,
+      statusText: done ? 'Done · just now' : 'Running · ' + pct + '%',
+      statusColor: done ? '#1B1B1A' : '#1F4FD1',
+      statusWeight: done ? 400 : 500,
+      latText: done ? '41 ms' : lat.toFixed(1) + ' ms',
+      latNote: done ? '' : '(partial)'
+    };
+  }
+}
+</script>
+
+
+</body></html>

@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Workload Studio · board (dev)</title>
+<style>
+html{background:#f5f4ef;color:#1f1e1d;font:14px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif}
+body{margin:0;padding:48px;display:flex;flex-direction:column;align-items:flex-start;gap:48px}
+.board h2{margin:0 0 12px;font-size:13px;font-weight:500}.board h2 a{color:#6b6a68}
+.board iframe{display:block;border:0;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.12);zoom:var(--z,1)}
+</style></head><body>
+<!-- Dev overview: all six screens, each live from screens/. Opening one screen on its own lets its links navigate for real. -->
+<section class="board"><h2><a href="screens/Main.dc.html">C · Run workspace · live run + queue</a></h2><iframe src="screens/Main.dc.html" title="C · Run workspace · live run + queue" width="1440" height="1120" style="width:1440px;height:1120px"></iframe></section>
+<section class="board"><h2><a href="screens/Run.dc.html">B · Bottleneck explainer · live What-if</a></h2><iframe src="screens/Run.dc.html" title="B · Bottleneck explainer · live What-if" width="1440" height="1260" style="width:1440px;height:1260px"></iframe></section>
+<section class="board"><h2><a href="screens/Compare.dc.html">A · Decision-first comparator</a></h2><iframe src="screens/Compare.dc.html" title="A · Decision-first comparator" width="1440" height="1100" style="width:1440px;height:1100px"></iframe></section>
+<section class="board"><h2><a href="screens/Diff.dc.html">Compare 2 runs (diff)</a></h2><iframe src="screens/Diff.dc.html" title="Compare 2 runs (diff)" width="1440" height="1260" style="width:1440px;height:1260px"></iframe></section>
+<section class="board"><h2><a href="screens/Upload.dc.html">Checkpoint upload</a></h2><iframe src="screens/Upload.dc.html" title="Checkpoint upload" width="1440" height="1240" style="width:1440px;height:1240px"></iframe></section>
+<section class="board"><h2><a href="screens/Trace.dc.html">Trace timeline</a></h2><iframe src="screens/Trace.dc.html" title="Trace timeline" width="1440" height="1320" style="width:1440px;height:1320px"></iframe></section>
+<script>
+const fit=()=>document.documentElement.style.setProperty('--z',Math.min(1,(document.documentElement.clientWidth-96)/1440));
+addEventListener('resize',fit);fit();
+</script>
+</body></html>

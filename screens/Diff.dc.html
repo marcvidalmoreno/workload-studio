@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="en"><head><!--dev-resources--><script>window.__resources = {"https://cdn.jsdelivr.net/npm/react@18.3.1/umd/react.production.min.js":"../shared/react.production.min.js","https://cdn.jsdelivr.net/npm/react-dom@18.3.1/umd/react-dom.production.min.js":"../shared/react-dom.production.min.js"};</script><!--/dev-resources-->
+<meta charset="utf-8">
+<title>Compare runs — Workload Studio concept</title>
+<script src="../shared/dc-runtime.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<style>/* cyrillic-ext */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/inter/v20/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa2JL7SUc.woff2) format('woff2');
+  unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
+}
+/* cyrillic */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/inter/v20/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa0ZL7SUc.woff2) format('woff2');
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+/* greek-ext */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/inter/v20/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa2ZL7SUc.woff2) format('woff2');
+  unicode-range: U+1F00-1FFF;
+}
+/* greek */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/inter/v20/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1pL7SUc.woff2) format('woff2');
+  unicode-range: U+0370-0377, U+037A-037F, U+0384-038A, U+038C, U+038E-03A1, U+03A3-03FF;
+}
+/* vietnamese */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/inter/v20/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa2pL7SUc.woff2) format('woff2');
+  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/inter/v20/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa25L7SUc.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("../shared/inter.woff2") format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* cyrillic-ext */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/inter/v20/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa2JL7SUc.woff2) format('woff2');
+  unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
+}
+/* cyrillic */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/inter/v20/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa0ZL7SUc.woff2) format('woff2');
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+/* greek-ext */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/inter/v20/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa2ZL7SUc.woff2) format('woff2');
+  unicode-range: U+1F00-1FFF;
+}
+/* greek */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/inter/v20/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1pL7SUc.woff2) format('woff2');
+  unicode-range: U+0370-0377, U+037A-037F, U+0384-038A, U+038C, U+038E-03A1, U+03A3-03FF;
+}
+/* vietnamese */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/inter/v20/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa2pL7SUc.woff2) format('woff2');
+  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/inter/v20/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa25L7SUc.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("../shared/inter.woff2") format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* cyrillic-ext */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/inter/v20/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa2JL7SUc.woff2) format('woff2');
+  unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
+}
+/* cyrillic */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/inter/v20/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa0ZL7SUc.woff2) format('woff2');
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+/* greek-ext */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/inter/v20/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa2ZL7SUc.woff2) format('woff2');
+  unicode-range: U+1F00-1FFF;
+}
+/* greek */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/inter/v20/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1pL7SUc.woff2) format('woff2');
+  unicode-range: U+0370-0377, U+037A-037F, U+0384-038A, U+038C, U+038E-03A1, U+03A3-03FF;
+}
+/* vietnamese */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/inter/v20/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa2pL7SUc.woff2) format('woff2');
+  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/inter/v20/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa25L7SUc.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("../shared/inter.woff2") format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* cyrillic-ext */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/inter/v20/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa2JL7SUc.woff2) format('woff2');
+  unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
+}
+/* cyrillic */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/inter/v20/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa0ZL7SUc.woff2) format('woff2');
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+/* greek-ext */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/inter/v20/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa2ZL7SUc.woff2) format('woff2');
+  unicode-range: U+1F00-1FFF;
+}
+/* greek */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/inter/v20/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1pL7SUc.woff2) format('woff2');
+  unicode-range: U+0370-0377, U+037A-037F, U+0384-038A, U+038C, U+038E-03A1, U+03A3-03FF;
+}
+/* vietnamese */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/inter/v20/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa2pL7SUc.woff2) format('woff2');
+  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/inter/v20/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa25L7SUc.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("../shared/inter.woff2") format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+</style>
+<style>
+body{margin:0}
+a{color:#1F4FD1}a:hover{color:#163A9C}
+.num{font-variant-numeric:tabular-nums}
+.bar{transition:width 180ms ease-out}
+@media (prefers-reduced-motion: reduce){.bar{transition:none}}
+</style>
+</helmet>
+<div style="min-height: 100vh; display: flex; flex-wrap: wrap; background: #F6F6F4; color: #1B1B1A; font-family: Inter, system-ui, sans-serif; font-size: 14px; line-height: 1.45">
+
+<nav aria-label="Main" style="flex: 1 1 200px; box-sizing: border-box; padding: 24px 16px; border-right: 1px solid #E4E4E0; background: #FFFFFF; display: flex; flex-direction: column; gap: 4px">
+<div style="padding: 0 12px 20px; display: flex; flex-direction: column; gap: 2px">
+<span style="font-size: 12px; color: #5F5F5A; letter-spacing: 0.04em">aistack</span>
+<span style="font-size: 16px; font-weight: 600">Workload Studio</span>
+</div>
+<a href="Main.dc.html" aria-current="page" style="padding: 10px 12px; border-radius: 8px; background: #EEF1FB; color: #1F4FD1; font-weight: 600; text-decoration: none">Runs</a>
+<a href="Run.dc.html" style="padding: 10px 12px; border-radius: 8px; color: #1B1B1A; text-decoration: none">Run detail</a>
+<a href="Compare.dc.html" style="padding: 10px 12px; border-radius: 8px; color: #1B1B1A; text-decoration: none">Find hardware</a>
+<a href="#" style="padding: 10px 12px; border-radius: 8px; color: #1B1B1A; text-decoration: none">Workloads</a>
+<a href="#" style="padding: 10px 12px; border-radius: 8px; color: #1B1B1A; text-decoration: none">Hardware bench</a>
+<p style="margin: auto 12px 0; padding-top: 24px; font-size: 12px; color: #5F5F5A">Concept mockup · sample data · not an imec product</p>
+</nav>
+
+<main style="flex: 999 1 560px; min-width: 0; box-sizing: border-box; padding: 32px 40px 48px; display: flex; flex-direction: column; gap: 24px; max-width: 1240px">
+
+<div style="display: flex; flex-direction: column; gap: 8px">
+<p style="margin: 0; font-size: 13px; color: #5F5F5A"><a href="Main.dc.html" style="text-decoration: none">Runs</a> / Compare runs</p>
+<h1 style="margin: 0; font-size: 28px; font-weight: 600; letter-spacing: -0.01em">Compare 2 runs</h1>
+<p style="margin: 0; color: #5F5F5A; display: inline-flex; align-items: center; gap: 8px"><span aria-hidden="true" style="width: 10px; height: 10px; border-radius: 2px; background: #3A3A37"></span>Measured runs only. Projected results are compared in <a href="Compare.dc.html">Find hardware</a>.</p>
+</div>
+
+<div style="background: #FFFFFF; border: 1px solid #E4E4E0; border-radius: 12px; padding: 20px 24px; display: flex; flex-wrap: wrap; gap: 16px; align-items: flex-end">
+<label style="display: flex; flex-direction: column; gap: 4px; flex: 1 1 280px; font-size: 12px; color: #5F5F5A">
+<span style="display: inline-flex; align-items: center; gap: 6px"><span aria-hidden="true" style="width: 10px; height: 10px; border-radius: 2px; background: #3A3A37"></span>First run</span>
+<sc-raw-select value="{{a}}" sc-camel-on-change="{{onA}}" style="min-height: 44px; padding: 0 10px; border: 1px solid #D6D6D1; border-radius: 8px; font: inherit; font-size: 14px; color: #1B1B1A; background: #FFFFFF">
+<option value="r412">#412 · Llama 3 70B · Chip B × 8 · FP8 · batch 32</option>
+<option value="r409">#409 · Llama 3 70B · Chip A × 8 · FP8 · batch 32</option>
+<option value="r405">#405 · Llama 3 70B · Chip C × 8 · BF16 · batch 16</option>
+<option value="r398">#398 · Mistral 7B · Chip B × 1 · INT8 · batch 64</option>
+</sc-raw-select>
+</label>
+<button type="button" sc-camel-on-click="{{swap}}" aria-label="Swap the two runs" style="min-height: 44px; min-width: 44px; padding: 0 12px; border: 1px solid #D6D6D1; border-radius: 8px; background: #FFFFFF; color: #1B1B1A; font: inherit; cursor: pointer; display: inline-flex; align-items: center; gap: 6px">
+<svg aria-hidden="true" width="16" height="16" sc-camel-view-box="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h10M10 2l3 3-3 3M13 11H3M6 8l-3 3 3 3"></path></svg>Swap</button>
+<label style="display: flex; flex-direction: column; gap: 4px; flex: 1 1 280px; font-size: 12px; color: #5F5F5A">
+<span style="display: inline-flex; align-items: center; gap: 6px"><span aria-hidden="true" style="width: 10px; height: 10px; border-radius: 2px; background: #8A8A84"></span>Second run</span>
+<sc-raw-select value="{{b}}" sc-camel-on-change="{{onB}}" style="min-height: 44px; padding: 0 10px; border: 1px solid #D6D6D1; border-radius: 8px; font: inherit; font-size: 14px; color: #1B1B1A; background: #FFFFFF">
+<option value="r412">#412 · Llama 3 70B · Chip B × 8 · FP8 · batch 32</option>
+<option value="r409">#409 · Llama 3 70B · Chip A × 8 · FP8 · batch 32</option>
+<option value="r405">#405 · Llama 3 70B · Chip C × 8 · BF16 · batch 16</option>
+<option value="r398">#398 · Mistral 7B · Chip B × 1 · INT8 · batch 64</option>
+</sc-raw-select>
+</label>
+</div>
+
+<sc-if value="{{same}}" hint-placeholder-val="{{ false }}">
+<section aria-label="Verdict" style="background: #FFFFFF; border: 1px solid #E4E4E0; border-radius: 12px; padding: 24px">
+<p style="margin: 0; font-size: 18px; font-weight: 600">Pick two different runs to compare.</p>
+</section>
+</sc-if>
+
+<sc-if value="{{different}}" hint-placeholder-val="{{ true }}">
+<section aria-label="Verdict" aria-live="polite" style="background: #FFFFFF; border: 1px solid #E4E4E0; border-radius: 12px; padding: 24px; display: flex; flex-direction: column; gap: 6px">
+<span style="font-size: 12px; font-weight: 600; color: #5F5F5A; letter-spacing: 0.04em">IN SHORT</span>
+<p style="margin: 0; font-size: 22px; font-weight: 600">{{verdict}}</p>
+<sc-for list="{{notes}}" as="n" hint-placeholder-count="1">
+<p style="margin: 0; color: #3A3A37">{{n.text}}</p>
+</sc-for>
+</section>
+
+<div style="display: flex; flex-wrap: wrap; gap: 16px">
+
+<section aria-label="Results" style="flex: 3 1 460px; background: #FFFFFF; border: 1px solid #E4E4E0; border-radius: 12px; padding: 24px; display: flex; flex-direction: column; gap: 20px">
+<div style="display: flex; flex-direction: column; gap: 2px">
+<h2 style="margin: 0; font-size: 16px; font-weight: 600">Results</h2>
+<p style="margin: 0; font-size: 13px; color: #5F5F5A">Each metric uses one scale for both runs.</p>
+</div>
+<sc-for list="{{metrics}}" as="m" hint-placeholder-count="4">
+<div style="display: flex; flex-direction: column; gap: 6px">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px">
+<span style="font-weight: 500">{{m.label}} <span style="font-weight: 400; font-size: 12px; color: #5F5F5A">{{m.hint}}</span></span>
+<span class="num" style="font-size: 13px; color: #3A3A37">{{m.delta}}</span>
+</div>
+<div role="img" aria-label="{{m.aria}}" style="display: grid; grid-template-columns: 48px minmax(0, 1fr) 96px; gap: 6px 12px; align-items: center">
+<span class="num" style="font-size: 12px; color: #5F5F5A">{{idA}}</span>
+<div style="height: 12px; background: #F0F0EC; border-radius: 4px"><div class="bar" style="width: {{m.wa}}%; height: 100%; background: #3A3A37; border-radius: 4px"></div></div>
+<span class="num" style="text-align: right">{{m.va}}</span>
+<span class="num" style="font-size: 12px; color: #5F5F5A">{{idB}}</span>
+<div style="height: 12px; background: #F0F0EC; border-radius: 4px"><div class="bar" style="width: {{m.wb}}%; height: 100%; background: #8A8A84; border-radius: 4px"></div></div>
+<span class="num" style="text-align: right">{{m.vb}}</span>
+</div>
+</div>
+</sc-for>
+</section>
+
+<section aria-label="Settings" style="flex: 2 1 340px; background: #FFFFFF; border: 1px solid #E4E4E0; border-radius: 12px; padding: 24px; display: flex; flex-direction: column; gap: 12px">
+<h2 style="margin: 0; font-size: 16px; font-weight: 600">Settings</h2>
+<div style="overflow-x: auto">
+<sc-raw-table style="width: 100%; border-collapse: collapse; text-align: left; font-size: 13px">
+<sc-raw-thead>
+<sc-raw-tr style="font-size: 12px; color: #5F5F5A">
+<sc-raw-th scope="col" style="padding: 8px 8px 8px 0; font-weight: 500; border-bottom: 1px solid #E4E4E0"><span style="position: absolute; left: -9999px">Setting</span></sc-raw-th>
+<sc-raw-th scope="col" class="num" style="padding: 8px; font-weight: 500; border-bottom: 1px solid #E4E4E0">{{idA}}</sc-raw-th>
+<sc-raw-th scope="col" class="num" style="padding: 8px 0 8px 8px; font-weight: 500; border-bottom: 1px solid #E4E4E0">{{idB}}</sc-raw-th>
+</sc-raw-tr>
+</sc-raw-thead>
+<sc-raw-tbody>
+<sc-raw-tr>
+<sc-raw-th scope="row" style="padding: 10px 8px 10px 0; font-weight: 400; color: #5F5F5A; border-bottom: 1px solid #ECECE8;">Model</sc-raw-th>
+<sc-raw-td style="padding: 10px 8px; border-bottom: 1px solid #ECECE8; font-weight: {{config.model.weight}}">{{config.model.va}}</sc-raw-td>
+<sc-raw-td style="padding: 10px 0 10px 8px; border-bottom: 1px solid #ECECE8; font-weight: {{config.model.weight}}">{{config.model.vb}} <span style="font-size: 12px; font-weight: 400; color: #5F5F5A">{{config.model.tag}}</span></sc-raw-td>
+</sc-raw-tr>
+<sc-raw-tr>
+<sc-raw-th scope="row" style="padding: 10px 8px 10px 0; font-weight: 400; color: #5F5F5A; border-bottom: 1px solid #ECECE8;">Hardware</sc-raw-th>
+<sc-raw-td style="padding: 10px 8px; border-bottom: 1px solid #ECECE8; font-weight: {{config.hw.weight}}">{{config.hw.va}}</sc-raw-td>
+<sc-raw-td style="padding: 10px 0 10px 8px; border-bottom: 1px solid #ECECE8; font-weight: {{config.hw.weight}}">{{config.hw.vb}} <span style="font-size: 12px; font-weight: 400; color: #5F5F5A">{{config.hw.tag}}</span></sc-raw-td>
+</sc-raw-tr>
+<sc-raw-tr>
+<sc-raw-th scope="row" style="padding: 10px 8px 10px 0; font-weight: 400; color: #5F5F5A; border-bottom: 1px solid #ECECE8;">Weights</sc-raw-th>
+<sc-raw-td style="padding: 10px 8px; border-bottom: 1px solid #ECECE8; font-weight: {{config.prec.weight}}">{{config.prec.va}}</sc-raw-td>
+<sc-raw-td style="padding: 10px 0 10px 8px; border-bottom: 1px solid #ECECE8; font-weight: {{config.prec.weight}}">{{config.prec.vb}} <span style="font-size: 12px; font-weight: 400; color: #5F5F5A">{{config.prec.tag}}</span></sc-raw-td>
+</sc-raw-tr>
+<sc-raw-tr>
+<sc-raw-th scope="row" style="padding: 10px 8px 10px 0; font-weight: 400; color: #5F5F5A; border-bottom: 1px solid #ECECE8;">Batch</sc-raw-th>
+<sc-raw-td style="padding: 10px 8px; border-bottom: 1px solid #ECECE8; font-weight: {{config.batch.weight}}">{{config.batch.va}}</sc-raw-td>
+<sc-raw-td style="padding: 10px 0 10px 8px; border-bottom: 1px solid #ECECE8; font-weight: {{config.batch.weight}}">{{config.batch.vb}} <span style="font-size: 12px; font-weight: 400; color: #5F5F5A">{{config.batch.tag}}</span></sc-raw-td>
+</sc-raw-tr>
+<sc-raw-tr>
+<sc-raw-th scope="row" style="padding: 10px 8px 10px 0; font-weight: 400; color: #5F5F5A; border-bottom: 1px solid #ECECE8;">KV cache</sc-raw-th>
+<sc-raw-td style="padding: 10px 8px; border-bottom: 1px solid #ECECE8; font-weight: {{config.kv.weight}}">{{config.kv.va}}</sc-raw-td>
+<sc-raw-td style="padding: 10px 0 10px 8px; border-bottom: 1px solid #ECECE8; font-weight: {{config.kv.weight}}">{{config.kv.vb}} <span style="font-size: 12px; font-weight: 400; color: #5F5F5A">{{config.kv.tag}}</span></sc-raw-td>
+</sc-raw-tr>
+<sc-raw-tr>
+<sc-raw-th scope="row" style="padding: 10px 8px 10px 0; font-weight: 400; color: #5F5F5A;">Tokens</sc-raw-th>
+<sc-raw-td style="padding: 10px 8px; font-weight: {{config.io.weight}}">{{config.io.va}}</sc-raw-td>
+<sc-raw-td style="padding: 10px 0 10px 8px; font-weight: {{config.io.weight}}">{{config.io.vb}} <span style="font-size: 12px; font-weight: 400; color: #5F5F5A">{{config.io.tag}}</span></sc-raw-td>
+</sc-raw-tr>
+</sc-raw-tbody>
+</sc-raw-table>
+</div>
+<p style="margin: 0; font-size: 12px; color: #5F5F5A">Settings that differ are in bold.</p>
+</section>
+
+</div>
+
+<section aria-label="Where decode time goes" style="background: #FFFFFF; border: 1px solid #E4E4E0; border-radius: 12px; padding: 24px; display: flex; flex-direction: column; gap: 16px">
+<h2 style="margin: 0; font-size: 16px; font-weight: 600">Where decode time goes</h2>
+<div style="display: grid; grid-template-columns: 48px minmax(0, 1fr); gap: 10px 16px; align-items: center">
+<sc-for list="{{decode}}" as="d" hint-placeholder-count="2">
+<span class="num" style="color: #5F5F5A">{{d.id}}</span>
+<div role="img" aria-label="{{d.aria}}" style="display: flex; height: 28px; border-radius: 6px; overflow: hidden">
+<div class="bar" style="width: {{d.c}}%; background: #4A4A46"></div>
+<div class="bar" style="width: {{d.m}}%; background: {{d.memColor}}; display: flex; align-items: center; padding-left: 10px; box-sizing: border-box; color: {{d.memText}}; font-size: 12px; font-weight: 600; white-space: nowrap; overflow: hidden">{{d.memLabel}}</div>
+<div class="bar" style="width: {{d.x}}%; background: #CFCFC9"></div>
+<div class="bar" style="width: {{d.i}}%; background: #ECECE8"></div>
+</div>
+</sc-for>
+</div>
+<p style="margin: 0; font-size: 12px; color: #5F5F5A; display: flex; flex-wrap: wrap; gap: 18px">
+<span style="display: inline-flex; align-items: center; gap: 6px"><span aria-hidden="true" style="width: 10px; height: 10px; border-radius: 2px; background: #4A4A46"></span>Compute</span>
+<span style="display: inline-flex; align-items: center; gap: 6px"><span aria-hidden="true" style="width: 10px; height: 10px; border-radius: 2px; background: #A9A9A3"></span>Memory</span>
+<span style="display: inline-flex; align-items: center; gap: 6px"><span aria-hidden="true" style="width: 10px; height: 10px; border-radius: 2px; background: #CFCFC9"></span>Chip-to-chip communication</span>
+<span style="display: inline-flex; align-items: center; gap: 6px"><span aria-hidden="true" style="width: 10px; height: 10px; border-radius: 2px; background: #ECECE8; border: 1px solid #D6D6D1; box-sizing: border-box"></span>Idle</span>
+<span style="display: inline-flex; align-items: center; gap: 6px"><span aria-hidden="true" style="width: 10px; height: 10px; border-radius: 2px; background: #B4460C"></span>Main bottleneck</span>
+</p>
+</section>
+
+<div style="display: flex; flex-wrap: wrap; gap: 12px">
+<a href="Run.dc.html" style="min-height: 44px; display: inline-flex; align-items: center; padding: 0 18px; border: 1px solid #1F4FD1; border-radius: 8px; color: #1F4FD1; font-weight: 600; text-decoration: none">Open {{idA}}</a>
+<a href="Run.dc.html" style="min-height: 44px; display: inline-flex; align-items: center; padding: 0 18px; border: 1px solid #1F4FD1; border-radius: 8px; color: #1F4FD1; font-weight: 600; text-decoration: none">Open {{idB}}</a>
+</div>
+</sc-if>
+
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script="" data-props="{&quot;$preview&quot;:{&quot;width&quot;:1440,&quot;height&quot;:1260}}">
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { a: 'r412', b: 'r409' };
+  }
+
+  runs() {
+    // Sample data. Decode split: compute, memory, communication, idle (%).
+    return {
+      r412: { id: '#412', model: 'Llama 3 70B', hw: 'Chip B × 8', prec: 'FP8', batch: '32', kv: 'BF16', io: '2k in · 512 out', lat: 41, thr: 2340, cost: 0.62, power: 5.8, dec: [24, 62, 10, 4] },
+      r409: { id: '#409', model: 'Llama 3 70B', hw: 'Chip A × 8', prec: 'FP8', batch: '32', kv: 'BF16', io: '2k in · 512 out', lat: 48, thr: 2000, cost: 0.71, power: 6.1, dec: [20, 66, 10, 4] },
+      r405: { id: '#405', model: 'Llama 3 70B', hw: 'Chip C × 8', prec: 'BF16', batch: '16', kv: 'BF16', io: '2k in · 512 out', lat: 55, thr: 1450, cost: 0.94, power: 5.2, dec: [18, 70, 8, 4] },
+      r398: { id: '#398', model: 'Mistral 7B', hw: 'Chip B × 1', prec: 'INT8', batch: '64', kv: 'FP8', io: '2k in · 512 out', lat: 9, thr: 6800, cost: 0.08, power: 0.9, dec: [41, 46, 0, 13] }
+    };
+  }
+
+  renderVals() {
+    var self = this;
+    var R = this.runs();
+    var A = R[this.state.a];
+    var B = R[this.state.b];
+    var same = this.state.a === this.state.b;
+    var chip = function (r) { return r.hw.split(' ×')[0]; };
+    var name = function (r) { return r.id + ' (' + chip(r) + ')'; };
+
+    // Verdict first.
+    var verdict = '';
+    var notes = [];
+    if (A.model !== B.model) {
+      verdict = 'Different models, so this isn’t a fair hardware comparison.';
+      notes.push({ text: A.model + ' vs ' + B.model + '. Compare runs of the same model to judge the hardware.' });
+    } else {
+      var fast = A.lat <= B.lat ? A : B, slow = fast === A ? B : A;
+      var cheap = A.cost <= B.cost ? A : B, dear = cheap === A ? B : A;
+      var latPct = Math.round((slow.lat - fast.lat) / slow.lat * 100);
+      var costPct = Math.round((dear.cost - cheap.cost) / dear.cost * 100);
+      if (fast === cheap) verdict = name(fast) + ' is ' + latPct + '% faster per token and ' + costPct + '% cheaper.';
+      else verdict = name(fast) + ' is ' + latPct + '% faster, but ' + name(cheap) + ' is ' + costPct + '% cheaper.';
+      var diffs = [];
+      if (A.prec !== B.prec) diffs.push('precision');
+      if (A.batch !== B.batch) diffs.push('batch');
+      if (A.kv !== B.kv) diffs.push('KV cache');
+      if (diffs.length) notes.push({ text: 'The settings differ too (' + diffs.join(', ') + '), so not all of the gap comes from the chip.' });
+      else notes.push({ text: 'Same model and settings, so the gap comes from the hardware.' });
+    }
+    var memBound = function (r) { return r.dec[1] > r.dec[0]; };
+    if (memBound(A) && memBound(B)) notes.push({ text: 'Both runs are memory-bound in decode.' });
+
+    // Metrics on shared scales.
+    var defs = [
+      { key: 'lat', label: 'Latency p50', hint: 'per token · lower is better', max: 60, lower: true, fmt: function (v) { return v + ' ms'; }, word: 'faster' },
+      { key: 'thr', label: 'Throughput', hint: 'higher is better', max: 7000, lower: false, fmt: function (v) { return v.toLocaleString('en-US') + ' tok/s'; }, word: 'more throughput' },
+      { key: 'cost', label: 'Cost', hint: 'per 1M tokens · lower is better', max: 1, lower: true, fmt: function (v) { return '$' + v.toFixed(2); }, word: 'cheaper' },
+      { key: 'power', label: 'Power', hint: 'lower is better', max: 7, lower: true, fmt: function (v) { return v + ' kW'; }, word: 'less power' }
+    ];
+    var metrics = defs.map(function (d) {
+      var va = A[d.key], vb = B[d.key];
+      var aWins = d.lower ? va < vb : va > vb;
+      var win = aWins ? A : B;
+      var pct = d.lower
+        ? Math.round(Math.abs(va - vb) / Math.max(va, vb) * 100)
+        : Math.round(Math.abs(va - vb) / Math.min(va, vb) * 100);
+      var delta = (same || pct < 3) ? 'About the same' : win.id + ': ' + pct + '% ' + d.word;
+      return {
+        label: d.label, hint: d.hint, delta: delta,
+        va: d.fmt(va), vb: d.fmt(vb),
+        wa: Math.min(100, va / d.max * 100).toFixed(1),
+        wb: Math.min(100, vb / d.max * 100).toFixed(1),
+        aria: d.label + ': ' + A.id + ' ' + d.fmt(va) + ', ' + B.id + ' ' + d.fmt(vb) + '.'
+      };
+    });
+
+    var rows = [
+      ['Model', 'model'], ['Hardware', 'hw'], ['Weights', 'prec'], ['Batch', 'batch'], ['KV cache', 'kv'], ['Tokens', 'io']
+    ];
+    var config = {};
+    rows.forEach(function (r) {
+      var differs = A[r[1]] !== B[r[1]];
+      config[r[1]] = { va: A[r[1]], vb: B[r[1]], weight: differs ? 600 : 400, tag: differs ? '· differs' : '' };
+    });
+
+    var decode = [A, B].map(function (r) {
+      var mb = memBound(r);
+      return {
+        id: r.id, c: r.dec[0], m: r.dec[1], x: r.dec[2], i: r.dec[3],
+        memColor: mb ? '#B4460C' : '#A9A9A3',
+        memText: mb ? '#FFFFFF' : '#1B1B1A',
+        memLabel: r.dec[1] + '% memory',
+        aria: r.id + ' decode: compute ' + r.dec[0] + '%, memory ' + r.dec[1] + '%, communication ' + r.dec[2] + '%, idle ' + r.dec[3] + '%.' + (mb ? ' Memory is the main bottleneck.' : '')
+      };
+    });
+
+    return {
+      a: this.state.a, b: this.state.b,
+      idA: A.id, idB: B.id,
+      same: same, different: !same,
+      verdict: verdict, notes: notes,
+      metrics: metrics, config: config, decode: decode,
+      onA: function (e) { self.setState({ a: e.target.value }); },
+      onB: function (e) { self.setState({ b: e.target.value }); },
+      swap: function () { self.setState({ a: self.state.b, b: self.state.a }); }
+    };
+  }
+}
+</script>
+
+
+</body></html>
