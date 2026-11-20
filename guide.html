@@ -61,6 +61,7 @@ code{font:13px ui-monospace,Consolas,monospace;background:#ECECE8;padding:1px 5p
 .target{display:inline-block;position:relative;width:48px;height:12px;background:#F0F0EC;border-radius:3px;vertical-align:middle}
 .target::before{content:"";position:absolute;inset:0 40% 0 0;background:#3A3A37;border-radius:3px}
 .target::after{content:"";position:absolute;left:75%;top:-3px;width:2px;height:18px;background:#B4460C}
+.mini{display:inline-block;width:48px;height:8px;border-radius:2px;background:#F0EEE8;vertical-align:middle;overflow:hidden}.mini span{display:block;height:100%;background:#3A3A37}
 .chip{display:inline-flex;align-items:center;justify-content:center;min-width:22px;height:22px;padding:0 4px;border:1px solid #CFCFC9;border-radius:5px;background:#fff;font-size:11px;font-weight:600;color:#3A3A37;vertical-align:middle}
 .lab{display:inline-block;width:20px;height:20px;vertical-align:middle;background:center/20px no-repeat}
 .lab-meta{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 12c-1.7-2.7-3.1-5-5.1-5C4.6 7 3 9.3 3 12s1.6 5 3.9 5c2 0 3.4-2.3 5.1-5zm0 0c1.7 2.7 3.1 5 5.1 5 2.3 0 3.9-2.3 3.9-5s-1.6-5-3.9-5c-2 0-3.4 2.3-5.1 5z' fill='none' stroke='%230467DF' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E")}
@@ -119,7 +120,8 @@ code{font:13px ui-monospace,Consolas,monospace;background:#ECECE8;padding:1px 5p
 <table class="signs">
 <tr><td><span class="sq" aria-hidden="true"></span></td><td><b>Measured</b>: a real run on real hardware (aistack bench).</td></tr>
 <tr><td><span class="sq hatch" aria-hidden="true"></span></td><td><b>Projected</b>: estimated by a model (kelis), not measured. Hatched bars, dashed cards and a "~" before the number. Never ranked against measured runs.</td></tr>
-<tr><td><span class="heat" aria-hidden="true"></span></td><td><b>Darker cell = higher number</b> (slower or pricier) in the Runs table. Only settled numbers are shaded; a live number stays plain until the run ends.</td></tr>
+<tr><td><span class="heat" aria-hidden="true"></span></td><td><b>Shading, lower to higher</b>: in the Runs table, a darker cell is a higher number (slower or pricier), per column. Only settled numbers are shaded; a live number stays plain until the run ends.</td></tr>
+<tr><td><span class="mini" aria-hidden="true"><span style="width:70%"></span></span></td><td><b>Mini bars</b> (the <b>Bars</b> view in Runs): the same numbers as length, one scale per column. Dark = measured, blue = live, hatched = projected.</td></tr>
 <tr><td><span class="target" aria-hidden="true"></span></td><td><b>Bar and target line</b>: the bar is the result, the orange line is your target. Bars on one screen share one scale, so lengths can be compared.</td></tr>
 <tr><td><span class="ico ico-run" aria-hidden="true"></span></td><td><b>Running</b>, with what it's doing: <i>Warming up</i>, <i>Measuring decode</i>, <i>Measuring tail latency</i>, <i>Writing results</i>.</td></tr>
 <tr><td><span class="ico ico-load" aria-hidden="true"></span></td><td><b>Loading weights</b>: the run is starting.</td></tr>
@@ -144,10 +146,13 @@ code{font:13px ui-monospace,Consolas,monospace;background:#ECECE8;padding:1px 5p
 <li>Open any run by its name.</li>
 <li>Tick <b>2 measured runs</b>, then <b>Compare 2 runs</b>. The hint under the button says what's missing.</li>
 <li>Start a <b>New run</b> (goes to Upload).</li>
+<li><b>Sort</b> by any column: click a header for ascending, again for descending, a third time for the original order. Empty values stay last.</li>
+<li>Hover or focus the <b>i</b> next to a header to see what the column means.</li>
+<li>Switch latency and cost between <b>Shading</b> and <b>Bars</b>; the legend above the table follows.</li>
 <li>Filter by status or source (static in the concept).</li>
 </ul></div>
 </div>
-<p class="why"><b>Why:</b> the shading lets your eye find the slow and expensive rows before reading a number. The status verbs make waiting feel shorter, because you can see progress.</p>
+<p class="why"><b>Why:</b> the shading lets your eye find the slow and expensive rows before reading a number. Shading and bars are two views rather than one cell doing both, so each cell says one thing. The status verbs make waiting feel shorter, because you can see progress.</p>
 </section>
 
 <section aria-labelledby="run-detail">

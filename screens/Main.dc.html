@@ -268,7 +268,33 @@ a{color:#1F4FD1}a:hover{color:#163A9C}
 .num{font-variant-numeric:tabular-nums}
 .prog{transition:width 400ms linear, background-color 300ms ease-out}
 /* Heat tint (from arena.ai): one hue, stronger = higher number. Only on settled numbers. */
-.heat-legend{width:28px;height:10px;border-radius:2px;background:linear-gradient(90deg,rgba(244,192,6,.06),rgba(244,192,6,.32))}
+.heat-scale{display:inline-block;width:96px;height:8px;border-radius:4px;background:linear-gradient(90deg,rgba(244,192,6,.06),rgba(244,192,6,.32))}
+.legend{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:12px;color:#5F5F5A}
+/* Shading | Bars switch */
+.seg{display:inline-flex;border:1px solid #D6D6D1;border-radius:8px;overflow:hidden;background:#FFFFFF}
+.seg button{min-height:36px;padding:0 14px;border:0;background:transparent;font:inherit;font-size:13px;color:#3A3A37;cursor:pointer}
+.seg button+button{border-left:1px solid #D6D6D1}
+.seg button[aria-pressed="true"]{background:#EEF1FB;color:#1F4FD1;font-weight:600}
+.seg button:focus-visible,.sortbtn:focus-visible,.tip:focus-visible{outline:2px solid #1F4FD1;outline-offset:2px}
+/* Mini bars next to the number (from arena.ai) */
+.cellnum{display:inline-flex;align-items:center;justify-content:flex-end;gap:10px}
+.mbar{display:inline-block;width:56px;height:8px;border-radius:2px;background:#F0EEE8;overflow:hidden;flex:none}
+.mfill{display:block;height:100%;background:#3A3A37;border-radius:2px}
+.f-live{background:#1F4FD1}
+.mfill.f-proj{background:repeating-linear-gradient(135deg,#6B6B66 0 2px,transparent 2px 4px);box-shadow:inset 0 0 0 1px #6B6B66}
+.f-none{display:none}
+/* Sortable headers + info tooltips */
+.th{display:inline-flex;align-items:center;gap:4px}
+.th-right{justify-content:flex-end;width:100%}
+.sortbtn{display:inline-flex;align-items:center;gap:4px;padding:4px 2px;border:0;background:none;font:inherit;color:inherit;cursor:pointer;text-align:inherit;border-radius:4px}
+.sortbtn:hover{color:#1B1B1A}
+.sorti{display:inline-block;width:12px;color:#9A9A94;font-size:11px}
+[aria-sort="ascending"] .sorti,[aria-sort="descending"] .sorti{color:#1F4FD1}
+.tipwrap{position:relative;display:inline-flex}
+.tip{width:18px;height:18px;padding:0;border:1px solid #CFCFC9;border-radius:50%;background:#FFFFFF;font:italic 600 10px/16px Inter,system-ui,sans-serif;color:#5F5F5A;cursor:help}
+.tiptext{position:absolute;z-index:5;top:calc(100% + 6px);left:-8px;width:240px;padding:8px 10px;border-radius:8px;background:#1B1B1A;color:#FFFFFF;font-size:12px;font-weight:400;line-height:1.45;text-align:left;white-space:normal;box-shadow:0 4px 12px rgba(0,0,0,.18);opacity:0;visibility:hidden;transition:opacity .12s ease-out;pointer-events:none}
+.tip-right{left:auto;right:-8px}
+.tipwrap:hover .tiptext,.tip:focus-visible+.tiptext{opacity:1;visibility:visible}
 /* Live status icons (from arena.ai live sessions) */
 .st{display:inline-flex;align-items:center;gap:8px;white-space:nowrap}
 .ico{width:10px;height:10px;flex:none;box-sizing:border-box;border-radius:50%}
@@ -360,86 +386,39 @@ a{color:#1F4FD1}a:hover{color:#163A9C}
 </div>
 <p id="compare-hint" aria-live="polite" class="num" style="margin: -12px 0 0; font-size: 12px; color: #5F5F5A; text-align: right">{{compareHint}}</p>
 
+<div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: -12px">
+<div role="group" aria-label="Show latency and cost as" class="seg">
+<button type="button" aria-pressed="{{shadeOn}}" sc-camel-on-click="{{showShade}}">Shading</button>
+<button type="button" aria-pressed="{{barsOn}}" sc-camel-on-click="{{showBars}}">Bars</button>
+</div>
+<sc-if value="{{shadeOn}}"><p class="legend" style="margin: 0"><span>Lower</span><span class="heat-scale" aria-hidden="true"></span><span>Higher</span><span style="color: #8A8A84">· latency and cost, per column · live numbers stay plain</span></p></sc-if>
+<sc-if value="{{barsOn}}"><p class="legend" style="margin: 0"><span class="mbar" aria-hidden="true" style="width: 28px"><span class="mfill " style="width: 100%"></span></span><span>Measured</span><span class="mbar" aria-hidden="true" style="width: 28px"><span class="mfill f-live" style="width: 100%"></span></span><span>Live</span><span class="mbar" aria-hidden="true" style="width: 28px"><span class="mfill f-proj hatch" style="width: 100%"></span></span><span>Projected</span><span style="color: #8A8A84">· one scale per column</span></p></sc-if>
+</div>
 <div style="background: #FFFFFF; border: 1px solid #E4E4E0; border-radius: 12px; overflow-x: auto">
 <sc-raw-table style="width: 100%; min-width: 860px; border-collapse: collapse; text-align: left">
 <sc-raw-thead>
 <sc-raw-tr style="font-size: 12px; color: #5F5F5A">
 <sc-raw-th scope="col" style="padding: 12px 16px; font-weight: 500; border-bottom: 1px solid #E4E4E0; width: 40px"><span style="position: absolute; left: -9999px">Select</span></sc-raw-th>
-<sc-raw-th scope="col" style="padding: 12px 8px; font-weight: 500; border-bottom: 1px solid #E4E4E0">Workload</sc-raw-th>
-<sc-raw-th scope="col" style="padding: 12px 8px; font-weight: 500; border-bottom: 1px solid #E4E4E0">Hardware</sc-raw-th>
-<sc-raw-th scope="col" style="padding: 12px 8px; font-weight: 500; border-bottom: 1px solid #E4E4E0">Status</sc-raw-th>
-<sc-raw-th scope="col" style="padding: 12px 8px; font-weight: 500; border-bottom: 1px solid #E4E4E0; text-align: right">Latency p50 / token</sc-raw-th>
-<sc-raw-th scope="col" style="padding: 12px 8px; font-weight: 500; border-bottom: 1px solid #E4E4E0; text-align: right">Cost / 1M tokens</sc-raw-th>
-<sc-raw-th scope="col" style="padding: 12px 16px; font-weight: 500; border-bottom: 1px solid #E4E4E0">Source</sc-raw-th>
+<sc-raw-th scope="col" aria-sort="{{sort.name.aria}}" style="padding: 12px 8px; font-weight: 500; border-bottom: 1px solid #E4E4E0; vertical-align: bottom"><span class="th"><button type="button" class="sortbtn" sc-camel-on-click="{{sort.name.go}}">Workload<span class="sorti" aria-hidden="true">{{sort.name.icon}}</span></button><span class="tipwrap"><button type="button" class="tip" aria-label="About workload" aria-describedby="tip-name">i</button><span role="tooltip" id="tip-name" class="tiptext">Model, number format (FP8, BF16, INT8) and batch size that were benchmarked.</span></span></span></sc-raw-th>
+<sc-raw-th scope="col" aria-sort="{{sort.hw.aria}}" style="padding: 12px 8px; font-weight: 500; border-bottom: 1px solid #E4E4E0; vertical-align: bottom"><span class="th"><button type="button" class="sortbtn" sc-camel-on-click="{{sort.hw.go}}">Hardware<span class="sorti" aria-hidden="true">{{sort.hw.icon}}</span></button><span class="tipwrap"><button type="button" class="tip" aria-label="About hardware" aria-describedby="tip-hw">i</button><span role="tooltip" id="tip-hw" class="tiptext">Chip type and how many chips. Future chips don’t exist yet: their numbers are projected.</span></span></span></sc-raw-th>
+<sc-raw-th scope="col" aria-sort="{{sort.status.aria}}" style="padding: 12px 8px; font-weight: 500; border-bottom: 1px solid #E4E4E0; vertical-align: bottom"><span class="th"><button type="button" class="sortbtn" sc-camel-on-click="{{sort.status.go}}">Status<span class="sorti" aria-hidden="true">{{sort.status.icon}}</span></button><span class="tipwrap"><button type="button" class="tip" aria-label="About status" aria-describedby="tip-status">i</button><span role="tooltip" id="tip-status" class="tiptext">What the bench is doing now: Queued → Loading weights → Warming up → Measuring → Done.</span></span></span></sc-raw-th>
+<sc-raw-th scope="col" aria-sort="{{sort.lat.aria}}" style="padding: 12px 8px; font-weight: 500; border-bottom: 1px solid #E4E4E0; vertical-align: bottom; text-align: right"><span class="th th-right"><button type="button" class="sortbtn" sc-camel-on-click="{{sort.lat.go}}">Latency p50 / token<span class="sorti" aria-hidden="true">{{sort.lat.icon}}</span></button><span class="tipwrap"><button type="button" class="tip" aria-label="About latency p50 / token" aria-describedby="tip-lat">i</button><span role="tooltip" id="tip-lat" class="tiptext tip-right">Median time to generate one token (half the tokens are faster). Lower is better.</span></span></span></sc-raw-th>
+<sc-raw-th scope="col" aria-sort="{{sort.cost.aria}}" style="padding: 12px 8px; font-weight: 500; border-bottom: 1px solid #E4E4E0; vertical-align: bottom; text-align: right"><span class="th th-right"><button type="button" class="sortbtn" sc-camel-on-click="{{sort.cost.go}}">Cost / 1M tokens<span class="sorti" aria-hidden="true">{{sort.cost.icon}}</span></button><span class="tipwrap"><button type="button" class="tip" aria-label="About cost / 1m tokens" aria-describedby="tip-cost">i</button><span role="tooltip" id="tip-cost" class="tiptext tip-right">Estimated cost to generate one million tokens on this setup. Lower is better.</span></span></span></sc-raw-th>
+<sc-raw-th scope="col" style="padding: 12px 16px 12px 8px; font-weight: 500; border-bottom: 1px solid #E4E4E0; vertical-align: bottom"><span class="th"><span>Source</span><span class="tipwrap"><button type="button" class="tip" aria-label="About source" aria-describedby="tip-src">i</button><span role="tooltip" id="tip-src" class="tiptext tip-right">Measured on real hardware (aistack bench), or projected by the kelis model.</span></span></span></sc-raw-th>
 </sc-raw-tr>
 </sc-raw-thead>
 <sc-raw-tbody>
-<sc-raw-tr>
-<sc-raw-td style="padding: 14px 16px; border-bottom: 1px solid #ECECE8"><input type="checkbox" disabled="" aria-label="Select run 413 (available when done)" style="width: 18px; height: 18px"></sc-raw-td>
-<sc-raw-td style="padding: 14px 8px; border-bottom: 1px solid #ECECE8"><span style="display: inline-flex; flex-wrap: wrap; align-items: center; gap: 8px"><span class="lab lab-meta" title="Llama · Meta" aria-hidden="true"></span><a href="Run.dc.html" style="font-weight: 600; text-decoration: none">Llama 3 70B · FP8 · batch 64 · KV FP8</a><span style="font-size: 12px; color: #3A3A37; border: 1px solid #CFCFC9; border-radius: 4px; padding: 0 6px">New · from What-if</span></span></sc-raw-td>
-<sc-raw-td style="padding: 14px 8px; border-bottom: 1px solid #ECECE8"><span class="who"><span class="chip" aria-hidden="true">B</span>Chip B × 8</span></sc-raw-td>
-<sc-raw-td class="num" style="padding: 14px 8px; border-bottom: 1px solid #ECECE8; color: {{q.color}}; font-weight: {{q.weight}}"><span class="st"><span class="ico ico-{{q.kind}}" aria-hidden="true"></span>{{q.status}}</span></sc-raw-td>
-<sc-raw-td class="num" style="padding: 14px 8px; border-bottom: 1px solid #ECECE8; text-align: right; background: {{q.latBg}}">{{q.lat}} <span style="color: #5F5F5A">{{q.latNote}}</span></sc-raw-td>
-<sc-raw-td class="num" style="padding: 14px 8px; border-bottom: 1px solid #ECECE8; text-align: right; color: {{q.costColor}}; background: {{q.costBg}}">{{q.cost}}</sc-raw-td>
-<sc-raw-td style="padding: 14px 16px; border-bottom: 1px solid #ECECE8">
-<sc-if value="{{q.measured}}" hint-placeholder-val="{{ false }}"><span style="display: inline-flex; align-items: center; gap: 8px"><span aria-hidden="true" style="width: 10px; height: 10px; border-radius: 2px; background: #3A3A37"></span>Measured</span></sc-if>
-<sc-if value="{{q.notYet}}" hint-placeholder-val="{{ true }}"><span style="color: #5F5F5A">—</span></sc-if>
-</sc-raw-td>
+<sc-for list="{{table}}" as="r" hint-placeholder-count="7">
+<sc-raw-tr style="background: {{r.rowBg}}">
+<sc-raw-td style="padding: 14px 16px; border-bottom: 1px solid #ECECE8"><input type="checkbox" checked="{{r.on}}" disabled="{{r.disabled}}" sc-camel-on-change="{{r.toggle}}" aria-label="{{r.label}}" style="width: 18px; height: 18px"></sc-raw-td>
+<sc-raw-td style="padding: 14px 8px; border-bottom: 1px solid #ECECE8"><span style="display: inline-flex; flex-wrap: wrap; align-items: center; gap: 8px; color: {{r.muted}}"><span class="who"><span class="lab lab-{{r.lab}}" title="{{r.labName}}" aria-hidden="true"></span><sc-if value="{{r.link}}"><a href="Run.dc.html" style="font-weight: 600; text-decoration: none">{{r.name}}</a></sc-if><sc-if value="{{r.plain}}"><span>{{r.name}}</span></sc-if></span><sc-if value="{{r.tag}}"><span style="font-size: 12px; color: #3A3A37; border: 1px solid #CFCFC9; border-radius: 4px; padding: 0 6px">{{r.tag}}</span></sc-if></span></sc-raw-td>
+<sc-raw-td style="padding: 14px 8px; border-bottom: 1px solid #ECECE8"><span class="who" style="color: {{r.muted}}"><span class="chip {{r.chipClass}}" aria-hidden="true">{{r.chip}}</span>{{r.hw}}</span></sc-raw-td>
+<sc-raw-td class="num" style="padding: 14px 8px; border-bottom: 1px solid #ECECE8"><span class="st" style="color: {{r.statusColor}}; font-weight: {{r.statusWeight}}"><span class="ico ico-{{r.kind}} {{r.kindExtra}}" aria-hidden="true"></span>{{r.status}}</span></sc-raw-td>
+<sc-raw-td class="num" style="padding: 14px 8px; border-bottom: 1px solid #ECECE8; text-align: right; background: {{r.latBg}}; color: {{r.muted}}"><span class="cellnum"><span>{{r.latText}} <span style="color: #5F5F5A">{{r.latNote}}</span></span><sc-if value="{{barsOn}}"><span class="mbar" aria-hidden="true"><span class="mfill {{r.latFill}}" style="width: {{r.latW}}%"></span></span></sc-if></span></sc-raw-td>
+<sc-raw-td class="num" style="padding: 14px 8px; border-bottom: 1px solid #ECECE8; text-align: right; background: {{r.costBg}}; color: {{r.muted}}"><span class="cellnum"><span>{{r.costText}}</span><sc-if value="{{barsOn}}"><span class="mbar" aria-hidden="true"><span class="mfill {{r.costFill}}" style="width: {{r.costW}}%"></span></span></sc-if></span></sc-raw-td>
+<sc-raw-td style="padding: 14px 16px; border-bottom: 1px solid #ECECE8"><sc-if value="{{r.measured}}"><span style="display: inline-flex; align-items: center; gap: 8px"><span aria-hidden="true" style="width: 10px; height: 10px; border-radius: 2px; background: #3A3A37"></span>Measured</span></sc-if><sc-if value="{{r.projected}}"><span style="display: inline-flex; align-items: center; gap: 8px"><span class="hatch" aria-hidden="true" style="width: 10px; height: 10px; border-radius: 2px; border: 1px solid #6B6B66; box-sizing: border-box"></span>Projected · kelis</span></sc-if><sc-if value="{{r.noSource}}"><span style="color: #5F5F5A">—</span></sc-if></sc-raw-td>
 </sc-raw-tr>
-<sc-raw-tr style="background: #FAFAF8">
-<sc-raw-td style="padding: 14px 16px; border-bottom: 1px solid #ECECE8"><input type="checkbox" checked="{{rows.r412.on}}" sc-camel-on-change="{{rows.r412.toggle}}" aria-label="Select run 412" style="width: 18px; height: 18px"></sc-raw-td>
-<sc-raw-td style="padding: 14px 8px; border-bottom: 1px solid #ECECE8"><span class="who"><span class="lab lab-meta" title="Llama · Meta" aria-hidden="true"></span><a href="Run.dc.html" style="font-weight: 600; text-decoration: none">Llama 3 70B · FP8 · batch 32</a></span></sc-raw-td>
-<sc-raw-td style="padding: 14px 8px; border-bottom: 1px solid #ECECE8"><span class="who"><span class="chip" aria-hidden="true">B</span>Chip B × 8</span></sc-raw-td>
-<sc-raw-td class="num" style="padding: 14px 8px; border-bottom: 1px solid #ECECE8; color: {{statusColor}}; font-weight: {{statusWeight}}"><span class="st"><span class="ico ico-{{statusKind}}" aria-hidden="true"></span>{{statusText}}</span></sc-raw-td>
-<sc-raw-td class="num" style="padding: 14px 8px; border-bottom: 1px solid #ECECE8; text-align: right; background: {{latBg}}">{{latText}} <span style="color: #5F5F5A">{{latNote}}</span></sc-raw-td>
-<sc-raw-td class="num" style="padding: 14px 8px; border-bottom: 1px solid #ECECE8; text-align: right; background: rgba(244,192,6,0.2)">$0.62</sc-raw-td>
-<sc-raw-td style="padding: 14px 16px; border-bottom: 1px solid #ECECE8"><span style="display: inline-flex; align-items: center; gap: 8px"><span aria-hidden="true" style="width: 10px; height: 10px; border-radius: 2px; background: #3A3A37"></span>Measured</span></sc-raw-td>
-</sc-raw-tr>
-<sc-raw-tr>
-<sc-raw-td style="padding: 14px 16px; border-bottom: 1px solid #ECECE8"><input type="checkbox" checked="{{rows.r409.on}}" sc-camel-on-change="{{rows.r409.toggle}}" aria-label="Select run 409" style="width: 18px; height: 18px"></sc-raw-td>
-<sc-raw-td style="padding: 14px 8px; border-bottom: 1px solid #ECECE8"><span class="who"><span class="lab lab-meta" title="Llama · Meta" aria-hidden="true"></span><a href="Run.dc.html" style="font-weight: 600; text-decoration: none">Llama 3 70B · FP8 · batch 32</a></span></sc-raw-td>
-<sc-raw-td style="padding: 14px 8px; border-bottom: 1px solid #ECECE8"><span class="who"><span class="chip" aria-hidden="true">A</span>Chip A × 8</span></sc-raw-td>
-<sc-raw-td style="padding: 14px 8px; border-bottom: 1px solid #ECECE8"><span class="st"><span class="ico ico-done" aria-hidden="true"></span>Done</span></sc-raw-td>
-<sc-raw-td class="num" style="padding: 14px 8px; border-bottom: 1px solid #ECECE8; text-align: right; background: rgba(244,192,6,0.25)">48 ms</sc-raw-td>
-<sc-raw-td class="num" style="padding: 14px 8px; border-bottom: 1px solid #ECECE8; text-align: right; background: rgba(244,192,6,0.22)">$0.71</sc-raw-td>
-<sc-raw-td style="padding: 14px 16px; border-bottom: 1px solid #ECECE8"><span style="display: inline-flex; align-items: center; gap: 8px"><span aria-hidden="true" style="width: 10px; height: 10px; border-radius: 2px; background: #3A3A37"></span>Measured</span></sc-raw-td>
-</sc-raw-tr>
-<sc-raw-tr>
-<sc-raw-td style="padding: 14px 16px; border-bottom: 1px solid #ECECE8"><input type="checkbox" checked="{{rows.r405.on}}" sc-camel-on-change="{{rows.r405.toggle}}" aria-label="Select run 405" style="width: 18px; height: 18px"></sc-raw-td>
-<sc-raw-td style="padding: 14px 8px; border-bottom: 1px solid #ECECE8"><span class="who"><span class="lab lab-meta" title="Llama · Meta" aria-hidden="true"></span><a href="Run.dc.html" style="font-weight: 600; text-decoration: none">Llama 3 70B · BF16 · batch 16</a></span></sc-raw-td>
-<sc-raw-td style="padding: 14px 8px; border-bottom: 1px solid #ECECE8"><span class="who"><span class="chip" aria-hidden="true">C</span>Chip C × 8</span></sc-raw-td>
-<sc-raw-td style="padding: 14px 8px; border-bottom: 1px solid #ECECE8"><span class="st"><span class="ico ico-done" aria-hidden="true"></span>Done</span></sc-raw-td>
-<sc-raw-td class="num" style="padding: 14px 8px; border-bottom: 1px solid #ECECE8; text-align: right; background: rgba(244,192,6,0.28)">55 ms</sc-raw-td>
-<sc-raw-td class="num" style="padding: 14px 8px; border-bottom: 1px solid #ECECE8; text-align: right; background: rgba(244,192,6,0.28)">$0.94</sc-raw-td>
-<sc-raw-td style="padding: 14px 16px; border-bottom: 1px solid #ECECE8"><span style="display: inline-flex; align-items: center; gap: 8px"><span aria-hidden="true" style="width: 10px; height: 10px; border-radius: 2px; background: #3A3A37"></span>Measured</span></sc-raw-td>
-</sc-raw-tr>
-<sc-raw-tr>
-<sc-raw-td style="padding: 14px 16px; border-bottom: 1px solid #ECECE8"><input type="checkbox" checked="{{rows.r398.on}}" sc-camel-on-change="{{rows.r398.toggle}}" aria-label="Select run 398" style="width: 18px; height: 18px"></sc-raw-td>
-<sc-raw-td style="padding: 14px 8px; border-bottom: 1px solid #ECECE8"><span class="who"><span class="lab lab-mistral" title="Mistral AI" aria-hidden="true"></span><a href="Run.dc.html" style="font-weight: 600; text-decoration: none">Mistral 7B · INT8 · batch 64</a></span></sc-raw-td>
-<sc-raw-td style="padding: 14px 8px; border-bottom: 1px solid #ECECE8"><span class="who"><span class="chip" aria-hidden="true">B</span>Chip B × 1</span></sc-raw-td>
-<sc-raw-td style="padding: 14px 8px; border-bottom: 1px solid #ECECE8"><span class="st"><span class="ico ico-done" aria-hidden="true"></span>Done</span></sc-raw-td>
-<sc-raw-td class="num" style="padding: 14px 8px; border-bottom: 1px solid #ECECE8; text-align: right; background: rgba(244,192,6,0.08)">9 ms</sc-raw-td>
-<sc-raw-td class="num" style="padding: 14px 8px; border-bottom: 1px solid #ECECE8; text-align: right; background: rgba(244,192,6,0.06)">$0.08</sc-raw-td>
-<sc-raw-td style="padding: 14px 16px; border-bottom: 1px solid #ECECE8"><span style="display: inline-flex; align-items: center; gap: 8px"><span aria-hidden="true" style="width: 10px; height: 10px; border-radius: 2px; background: #3A3A37"></span>Measured</span></sc-raw-td>
-</sc-raw-tr>
-<sc-raw-tr>
-<sc-raw-td style="padding: 14px 16px; border-bottom: 1px solid #ECECE8"><input type="checkbox" checked="{{rows.p1.on}}" sc-camel-on-change="{{rows.p1.toggle}}" aria-label="Select projected run on future chip" style="width: 18px; height: 18px"></sc-raw-td>
-<sc-raw-td style="padding: 14px 8px; border-bottom: 1px solid #ECECE8"><span class="who"><span class="lab lab-meta" title="Llama · Meta" aria-hidden="true"></span><a href="Run.dc.html" style="font-weight: 600; text-decoration: none">Llama 3 70B · FP8 · batch 32</a></span></sc-raw-td>
-<sc-raw-td style="padding: 14px 8px; border-bottom: 1px solid #ECECE8"><span class="who"><span class="chip chip-future" aria-hidden="true">A10</span>Future chip (A10 node) × 4</span></sc-raw-td>
-<sc-raw-td style="padding: 14px 8px; border-bottom: 1px solid #ECECE8"><span class="st"><span class="ico ico-model hatch" aria-hidden="true"></span>Modeled</span></sc-raw-td>
-<sc-raw-td class="num" style="padding: 14px 8px; border-bottom: 1px solid #ECECE8; text-align: right; background: rgba(244,192,6,0.14)">22 ms</sc-raw-td>
-<sc-raw-td class="num" style="padding: 14px 8px; border-bottom: 1px solid #ECECE8; text-align: right; background: rgba(244,192,6,0.12)">$0.31</sc-raw-td>
-<sc-raw-td style="padding: 14px 16px; border-bottom: 1px solid #ECECE8"><span style="display: inline-flex; align-items: center; gap: 8px"><span class="hatch" aria-hidden="true" style="width: 10px; height: 10px; border-radius: 2px; border: 1px solid #6B6B66; box-sizing: border-box"></span>Projected · kelis</span></sc-raw-td>
-</sc-raw-tr>
-<sc-raw-tr>
-<sc-raw-td style="padding: 14px 16px"><input type="checkbox" disabled="" aria-label="Select run 6" style="width: 18px; height: 18px"></sc-raw-td>
-<sc-raw-td style="padding: 14px 8px; color: #5F5F5A"><span class="who"><span class="lab lab-meta" title="Llama · Meta" aria-hidden="true"></span>Llama 3 70B · FP8 · batch 64</span></sc-raw-td>
-<sc-raw-td style="padding: 14px 8px; color: #5F5F5A"><span class="who"><span class="chip" aria-hidden="true">A</span>Chip A × 8</span></sc-raw-td>
-<sc-raw-td style="padding: 14px 8px; color: #5F5F5A"><span class="st"><span class="ico ico-queue" aria-hidden="true"></span>Queued · 3rd in line</span></sc-raw-td>
-<sc-raw-td style="padding: 14px 8px; text-align: right; color: #5F5F5A">—</sc-raw-td>
-<sc-raw-td style="padding: 14px 8px; text-align: right; color: #5F5F5A">—</sc-raw-td>
-<sc-raw-td style="padding: 14px 16px; color: #5F5F5A">—</sc-raw-td>
-</sc-raw-tr>
+</sc-for>
 </sc-raw-tbody>
 </sc-raw-table>
 </div>
@@ -447,7 +426,6 @@ a{color:#1F4FD1}a:hover{color:#163A9C}
 <p style="margin: 0; font-size: 12px; color: #5F5F5A; display: flex; flex-wrap: wrap; gap: 20px">
 <span style="display: inline-flex; align-items: center; gap: 8px"><span aria-hidden="true" style="width: 10px; height: 10px; border-radius: 2px; background: #3A3A37"></span>Measured on real hardware (aistack bench)</span>
 <span style="display: inline-flex; align-items: center; gap: 8px"><span class="hatch" aria-hidden="true" style="width: 10px; height: 10px; border-radius: 2px; border: 1px solid #6B6B66; box-sizing: border-box"></span>Projected by a model (kelis), not measured</span>
-<span style="display: inline-flex; align-items: center; gap: 8px"><span class="heat-legend" aria-hidden="true"></span>Darker cell = higher number (slower or pricier)</span>
 </p>
 
 </main>
@@ -457,7 +435,7 @@ a{color:#1F4FD1}a:hover{color:#163A9C}
 class Component extends DCLogic {
   constructor(props) {
     super(props);
-    this.state = { pct: 64, picked: [], q: 'queued', pct2: 0 };
+    this.state = { pct: 64, picked: [], q: 'queued', pct2: 0, sortKey: null, sortDir: null, view: 'shade' };
     this.timer = null;
     this.timer2 = null;
     this.wait = null;
@@ -468,6 +446,14 @@ class Component extends DCLogic {
     var i = picked.indexOf(id);
     if (i >= 0) picked.splice(i, 1); else picked.push(id);
     this.setState({ picked: picked });
+  }
+
+  // Header click: ascending, then descending, then back to the original order.
+  sortBy(key) {
+    var s = this.state;
+    if (s.sortKey !== key) this.setState({ sortKey: key, sortDir: 'asc' });
+    else if (s.sortDir === 'asc') this.setState({ sortDir: 'desc' });
+    else this.setState({ sortKey: null, sortDir: null });
   }
 
   demoMode() {
@@ -571,7 +557,77 @@ class Component extends DCLogic {
     var queuedCount = 1 + (qs === 'queued' ? 1 : 0);
     var summary = '7 runs this week · ' + (runningCount ? runningCount + ' running · ' : '') + queuedCount + ' queued';
 
+    // ---- Runs table rows (data-driven so it can be sorted) ----
+    var shade = this.state.view === 'shade';
+    var MAXLAT = 55, MAXCOST = 0.94; // column maxima: one scale per column
+    var noop = function () {};
+    var live412 = !done, live413 = qs === 'running';
+    var base = [
+      { id: 'r413', name: 'Llama 3 70B · FP8 · batch 64 · KV FP8', tag: 'New · from What-if', lab: 'meta', chip: 'B', hw: 'Chip B × 8',
+        status: q.status, kind: q.kind, statusColor: q.color, statusWeight: q.weight, order: { run: 0, load: 1, queue: 2, done: 3 }[q.kind],
+        lat: qs === 'done' ? 32 : (qs === 'running' && p2 >= 5 ? lat2 : null), latText: q.lat, latNote: q.latNote, latLive: live413,
+        cost: qs === 'done' ? 0.49 : null, costText: q.cost, source: q.measured ? 'measured' : 'none', disabled: true, label: 'Select run 413 (available when done)' },
+      { id: 'r412', name: 'Llama 3 70B · FP8 · batch 32', lab: 'meta', chip: 'B', hw: 'Chip B × 8',
+        status: done ? 'Done · just now' : phase(pct) + ' · ' + pct + '%', kind: done ? 'done' : 'run', statusColor: done ? '#1B1B1A' : '#1F4FD1', statusWeight: done ? 400 : 500, order: done ? 3 : 0,
+        lat: done ? 41 : lat, latText: done ? '41 ms' : lat.toFixed(1) + ' ms', latNote: done ? '' : '(partial)', latLive: live412,
+        cost: 0.62, costText: '$0.62', source: 'measured', rowBg: '#FAFAF8' },
+      { id: 'r409', name: 'Llama 3 70B · FP8 · batch 32', lab: 'meta', chip: 'A', hw: 'Chip A × 8', status: 'Done', kind: 'done', order: 3,
+        lat: 48, latText: '48 ms', cost: 0.71, costText: '$0.71', source: 'measured' },
+      { id: 'r405', name: 'Llama 3 70B · BF16 · batch 16', lab: 'meta', chip: 'C', hw: 'Chip C × 8', status: 'Done', kind: 'done', order: 3,
+        lat: 55, latText: '55 ms', cost: 0.94, costText: '$0.94', source: 'measured' },
+      { id: 'r398', name: 'Mistral 7B · INT8 · batch 64', lab: 'mistral', chip: 'B', hw: 'Chip B × 1', status: 'Done', kind: 'done', order: 3,
+        lat: 9, latText: '9 ms', cost: 0.08, costText: '$0.08', source: 'measured' },
+      { id: 'p1', name: 'Llama 3 70B · FP8 · batch 32', lab: 'meta', chip: 'A10', chipClass: 'chip-future', hw: 'Future chip (A10 node) × 4', status: 'Modeled', kind: 'model', kindExtra: 'hatch', order: 4,
+        lat: 22, latText: '22 ms', cost: 0.31, costText: '$0.31', source: 'projected' },
+      { id: 'q6', name: 'Llama 3 70B · FP8 · batch 64', plain: true, lab: 'meta', chip: 'A', hw: 'Chip A × 8', status: 'Queued · 3rd in line', kind: 'queue', order: 2,
+        lat: null, latText: '—', cost: null, costText: '—', source: 'none', muted: '#5F5F5A', disabled: true, label: 'Select run 6' }
+    ];
+    var sk = this.state.sortKey, sd = this.state.sortDir === 'desc' ? -1 : 1;
+    var keyOf = { name: function (r) { return r.name; }, hw: function (r) { return r.hw; }, status: function (r) { return r.order; },
+      lat: function (r) { return r.lat; }, cost: function (r) { return r.cost; } };
+    var list = base.map(function (r, i) { r.i = i; return r; });
+    if (sk) list = list.slice().sort(function (a, b) {
+      var x = keyOf[sk](a), y = keyOf[sk](b);
+      if (x == null && y == null) return a.i - b.i;
+      if (x == null) return 1; // empty values always last
+      if (y == null) return -1;
+      var c = typeof x === 'string' ? x.localeCompare(y) : x - y;
+      return c * sd || a.i - b.i;
+    });
+    var table = list.map(function (r) {
+      var settled = function (live) { return !live; };
+      var fill = r.source === 'projected' ? 'f-proj hatch' : '';
+      return {
+        name: r.name, link: !r.plain, plain: !!r.plain, tag: r.tag || '', lab: r.lab, labName: r.lab === 'meta' ? 'Llama · Meta' : 'Mistral AI',
+        chip: r.chip, chipClass: r.chipClass || '', hw: r.hw, muted: r.muted || 'inherit',
+        status: r.status, kind: r.kind, kindExtra: r.kindExtra || '', statusColor: r.statusColor || 'inherit', statusWeight: r.statusWeight || 400,
+        latText: r.latText, latNote: r.latNote || '',
+        latBg: shade && r.lat != null && settled(r.latLive) ? heat(r.lat / MAXLAT) : 'transparent',
+        latW: r.lat != null ? Math.round(r.lat / MAXLAT * 100) : 0,
+        latFill: r.lat == null ? 'f-none' : (r.latLive ? 'f-live' : fill),
+        costText: r.costText,
+        costBg: shade && r.cost != null ? heat(r.cost / MAXCOST) : 'transparent',
+        costW: r.cost != null ? Math.round(r.cost / MAXCOST * 100) : 0,
+        costFill: r.cost == null ? 'f-none' : fill,
+        measured: r.source === 'measured', projected: r.source === 'projected', noSource: r.source === 'none',
+        rowBg: r.rowBg || 'transparent',
+        on: rows[r.id] ? rows[r.id].on : false, toggle: rows[r.id] ? rows[r.id].toggle : noop,
+        disabled: !!r.disabled, label: r.label || ('Select run ' + r.id.replace(/^r/, '').replace('p1', 'projected on future chip'))
+      };
+    });
+    var sort = {};
+    ['name', 'hw', 'status', 'lat', 'cost'].forEach(function (k) {
+      var on = sk === k;
+      sort[k] = { go: function () { self.sortBy(k); }, aria: on ? (sd === 1 ? 'ascending' : 'descending') : 'none', icon: on ? (sd === 1 ? '↑' : '↓') : '↕' };
+    });
+
     return {
+      table: table,
+      sort: sort,
+      shadeOn: shade,
+      barsOn: !shade,
+      showShade: function () { self.setState({ view: 'shade' }); },
+      showBars: function () { self.setState({ view: 'bars' }); },
       rows: rows,
       canCompare: canCompare,
       cannotCompare: !canCompare,
