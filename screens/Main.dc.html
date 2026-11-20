@@ -279,14 +279,15 @@ a{color:#1F4FD1}a:hover{color:#163A9C}
 .ico-model{border-radius:2px;border:1px solid #6B6B66}
 @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(31,79,209,.45)}100%{box-shadow:0 0 0 7px rgba(31,79,209,0)}}
 @keyframes spin{to{transform:rotate(360deg)}}
-/* Identity badges: model family (round) and chip (square) */
-.badge{display:inline-flex;align-items:center;justify-content:center;flex:none;width:22px;height:22px;border-radius:50%;font-size:10px;font-weight:600;letter-spacing:.02em}
-.b-llama{background:#EEF1FB;color:#1F4FD1}
-.b-mistral{background:#FFF1E6;color:#B4460C}
+/* Identity badges: chip (square) */
 .chip{display:inline-flex;align-items:center;justify-content:center;flex:none;min-width:22px;height:22px;padding:0 4px;box-sizing:border-box;border:1px solid #CFCFC9;border-radius:5px;background:#FFFFFF;font-size:11px;font-weight:600;color:#3A3A37}
 .chip-future{border-style:dashed;color:#5F5F5A}
 .who{display:inline-flex;align-items:center;gap:8px}
 @media (prefers-reduced-motion: reduce){.prog{transition:none}.ico-run,.ico-load{animation:none}}
+/* Lab marks (simplified, drawn here): Meta for Llama, Mistral AI */
+.lab{display:inline-block;flex:none;width:20px;height:20px;background:center/20px no-repeat}
+.lab-meta{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 12c-1.7-2.7-3.1-5-5.1-5C4.6 7 3 9.3 3 12s1.6 5 3.9 5c2 0 3.4-2.3 5.1-5zm0 0c1.7 2.7 3.1 5 5.1 5 2.3 0 3.9-2.3 3.9-5s-1.6-5-3.9-5c-2 0-3.4 2.3-5.1 5z' fill='none' stroke='%230467DF' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E")}
+.lab-mistral{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect x='2' y='2' width='4' height='4' fill='%23FFD800'/%3E%3Crect x='6' y='2' width='4' height='4' fill='%23FFD800'/%3E%3Crect x='14' y='2' width='4' height='4' fill='%23FFD800'/%3E%3Crect x='18' y='2' width='4' height='4' fill='%23FFD800'/%3E%3Crect x='2' y='6' width='4' height='4' fill='%23FFAF00'/%3E%3Crect x='6' y='6' width='4' height='4' fill='%23FFAF00'/%3E%3Crect x='10' y='6' width='4' height='4' fill='%23FFAF00'/%3E%3Crect x='14' y='6' width='4' height='4' fill='%23FFAF00'/%3E%3Crect x='18' y='6' width='4' height='4' fill='%23FFAF00'/%3E%3Crect x='2' y='10' width='4' height='4' fill='%23FF8205'/%3E%3Crect x='10' y='10' width='4' height='4' fill='%23FF8205'/%3E%3Crect x='18' y='10' width='4' height='4' fill='%23FF8205'/%3E%3Crect x='2' y='14' width='4' height='4' fill='%23FA500F'/%3E%3Crect x='18' y='14' width='4' height='4' fill='%23FA500F'/%3E%3Crect x='2' y='18' width='4' height='4' fill='%23E10500'/%3E%3Crect x='18' y='18' width='4' height='4' fill='%23E10500'/%3E%3C/svg%3E")}
 </style>
 </helmet>
 <div style="min-height: 100vh; display: flex; flex-wrap: wrap; background: #F6F6F4; color: #1B1B1A; font-family: Inter, system-ui, sans-serif; font-size: 14px; line-height: 1.45">
@@ -316,7 +317,7 @@ a{color:#1F4FD1}a:hover{color:#163A9C}
 
 <section aria-label="{{cardLabel}}" style="background: #FFFFFF; border: 1px solid #E4E4E0; border-radius: 12px; padding: 20px 24px; display: flex; flex-direction: column; gap: 12px">
 <div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px">
-<span class="st" style="font-weight: 600"><span class="ico ico-{{statusKind}}" aria-hidden="true"></span>{{cardTitle}} · Llama 3 70B on Chip B · FP8 · batch 32</span>
+<span class="st" style="font-weight: 600"><span class="ico ico-{{statusKind}}" aria-hidden="true"></span>{{cardTitle}} · <span class="lab lab-meta" title="Llama · Meta" aria-hidden="true"></span>Llama 3 70B on Chip B · FP8 · batch 32</span>
 <span class="num" style="color: #5F5F5A">{{requestsText}}</span>
 </div>
 <div role="progressbar" aria-valuenow="{{pct}}" aria-valuemin="0" aria-valuemax="100" aria-label="Run progress" style="height: 6px; border-radius: 3px; background: #ECECE8; overflow: hidden">
@@ -375,7 +376,7 @@ a{color:#1F4FD1}a:hover{color:#163A9C}
 <sc-raw-tbody>
 <sc-raw-tr>
 <sc-raw-td style="padding: 14px 16px; border-bottom: 1px solid #ECECE8"><input type="checkbox" disabled="" aria-label="Select run 413 (available when done)" style="width: 18px; height: 18px"></sc-raw-td>
-<sc-raw-td style="padding: 14px 8px; border-bottom: 1px solid #ECECE8"><span style="display: inline-flex; flex-wrap: wrap; align-items: center; gap: 8px"><span class="badge b-llama" title="Llama · Meta" aria-hidden="true">Ll</span><a href="Run.dc.html" style="font-weight: 600; text-decoration: none">Llama 3 70B · FP8 · batch 64 · KV FP8</a><span style="font-size: 12px; color: #3A3A37; border: 1px solid #CFCFC9; border-radius: 4px; padding: 0 6px">New · from What-if</span></span></sc-raw-td>
+<sc-raw-td style="padding: 14px 8px; border-bottom: 1px solid #ECECE8"><span style="display: inline-flex; flex-wrap: wrap; align-items: center; gap: 8px"><span class="lab lab-meta" title="Llama · Meta" aria-hidden="true"></span><a href="Run.dc.html" style="font-weight: 600; text-decoration: none">Llama 3 70B · FP8 · batch 64 · KV FP8</a><span style="font-size: 12px; color: #3A3A37; border: 1px solid #CFCFC9; border-radius: 4px; padding: 0 6px">New · from What-if</span></span></sc-raw-td>
 <sc-raw-td style="padding: 14px 8px; border-bottom: 1px solid #ECECE8"><span class="who"><span class="chip" aria-hidden="true">B</span>Chip B × 8</span></sc-raw-td>
 <sc-raw-td class="num" style="padding: 14px 8px; border-bottom: 1px solid #ECECE8; color: {{q.color}}; font-weight: {{q.weight}}"><span class="st"><span class="ico ico-{{q.kind}}" aria-hidden="true"></span>{{q.status}}</span></sc-raw-td>
 <sc-raw-td class="num" style="padding: 14px 8px; border-bottom: 1px solid #ECECE8; text-align: right; background: {{q.latBg}}">{{q.lat}} <span style="color: #5F5F5A">{{q.latNote}}</span></sc-raw-td>
@@ -387,7 +388,7 @@ a{color:#1F4FD1}a:hover{color:#163A9C}
 </sc-raw-tr>
 <sc-raw-tr style="background: #FAFAF8">
 <sc-raw-td style="padding: 14px 16px; border-bottom: 1px solid #ECECE8"><input type="checkbox" checked="{{rows.r412.on}}" sc-camel-on-change="{{rows.r412.toggle}}" aria-label="Select run 412" style="width: 18px; height: 18px"></sc-raw-td>
-<sc-raw-td style="padding: 14px 8px; border-bottom: 1px solid #ECECE8"><span class="who"><span class="badge b-llama" title="Llama · Meta" aria-hidden="true">Ll</span><a href="Run.dc.html" style="font-weight: 600; text-decoration: none">Llama 3 70B · FP8 · batch 32</a></span></sc-raw-td>
+<sc-raw-td style="padding: 14px 8px; border-bottom: 1px solid #ECECE8"><span class="who"><span class="lab lab-meta" title="Llama · Meta" aria-hidden="true"></span><a href="Run.dc.html" style="font-weight: 600; text-decoration: none">Llama 3 70B · FP8 · batch 32</a></span></sc-raw-td>
 <sc-raw-td style="padding: 14px 8px; border-bottom: 1px solid #ECECE8"><span class="who"><span class="chip" aria-hidden="true">B</span>Chip B × 8</span></sc-raw-td>
 <sc-raw-td class="num" style="padding: 14px 8px; border-bottom: 1px solid #ECECE8; color: {{statusColor}}; font-weight: {{statusWeight}}"><span class="st"><span class="ico ico-{{statusKind}}" aria-hidden="true"></span>{{statusText}}</span></sc-raw-td>
 <sc-raw-td class="num" style="padding: 14px 8px; border-bottom: 1px solid #ECECE8; text-align: right; background: {{latBg}}">{{latText}} <span style="color: #5F5F5A">{{latNote}}</span></sc-raw-td>
@@ -396,7 +397,7 @@ a{color:#1F4FD1}a:hover{color:#163A9C}
 </sc-raw-tr>
 <sc-raw-tr>
 <sc-raw-td style="padding: 14px 16px; border-bottom: 1px solid #ECECE8"><input type="checkbox" checked="{{rows.r409.on}}" sc-camel-on-change="{{rows.r409.toggle}}" aria-label="Select run 409" style="width: 18px; height: 18px"></sc-raw-td>
-<sc-raw-td style="padding: 14px 8px; border-bottom: 1px solid #ECECE8"><span class="who"><span class="badge b-llama" title="Llama · Meta" aria-hidden="true">Ll</span><a href="Run.dc.html" style="font-weight: 600; text-decoration: none">Llama 3 70B · FP8 · batch 32</a></span></sc-raw-td>
+<sc-raw-td style="padding: 14px 8px; border-bottom: 1px solid #ECECE8"><span class="who"><span class="lab lab-meta" title="Llama · Meta" aria-hidden="true"></span><a href="Run.dc.html" style="font-weight: 600; text-decoration: none">Llama 3 70B · FP8 · batch 32</a></span></sc-raw-td>
 <sc-raw-td style="padding: 14px 8px; border-bottom: 1px solid #ECECE8"><span class="who"><span class="chip" aria-hidden="true">A</span>Chip A × 8</span></sc-raw-td>
 <sc-raw-td style="padding: 14px 8px; border-bottom: 1px solid #ECECE8"><span class="st"><span class="ico ico-done" aria-hidden="true"></span>Done</span></sc-raw-td>
 <sc-raw-td class="num" style="padding: 14px 8px; border-bottom: 1px solid #ECECE8; text-align: right; background: rgba(244,192,6,0.25)">48 ms</sc-raw-td>
@@ -405,7 +406,7 @@ a{color:#1F4FD1}a:hover{color:#163A9C}
 </sc-raw-tr>
 <sc-raw-tr>
 <sc-raw-td style="padding: 14px 16px; border-bottom: 1px solid #ECECE8"><input type="checkbox" checked="{{rows.r405.on}}" sc-camel-on-change="{{rows.r405.toggle}}" aria-label="Select run 405" style="width: 18px; height: 18px"></sc-raw-td>
-<sc-raw-td style="padding: 14px 8px; border-bottom: 1px solid #ECECE8"><span class="who"><span class="badge b-llama" title="Llama · Meta" aria-hidden="true">Ll</span><a href="Run.dc.html" style="font-weight: 600; text-decoration: none">Llama 3 70B · BF16 · batch 16</a></span></sc-raw-td>
+<sc-raw-td style="padding: 14px 8px; border-bottom: 1px solid #ECECE8"><span class="who"><span class="lab lab-meta" title="Llama · Meta" aria-hidden="true"></span><a href="Run.dc.html" style="font-weight: 600; text-decoration: none">Llama 3 70B · BF16 · batch 16</a></span></sc-raw-td>
 <sc-raw-td style="padding: 14px 8px; border-bottom: 1px solid #ECECE8"><span class="who"><span class="chip" aria-hidden="true">C</span>Chip C × 8</span></sc-raw-td>
 <sc-raw-td style="padding: 14px 8px; border-bottom: 1px solid #ECECE8"><span class="st"><span class="ico ico-done" aria-hidden="true"></span>Done</span></sc-raw-td>
 <sc-raw-td class="num" style="padding: 14px 8px; border-bottom: 1px solid #ECECE8; text-align: right; background: rgba(244,192,6,0.28)">55 ms</sc-raw-td>
@@ -414,7 +415,7 @@ a{color:#1F4FD1}a:hover{color:#163A9C}
 </sc-raw-tr>
 <sc-raw-tr>
 <sc-raw-td style="padding: 14px 16px; border-bottom: 1px solid #ECECE8"><input type="checkbox" checked="{{rows.r398.on}}" sc-camel-on-change="{{rows.r398.toggle}}" aria-label="Select run 398" style="width: 18px; height: 18px"></sc-raw-td>
-<sc-raw-td style="padding: 14px 8px; border-bottom: 1px solid #ECECE8"><span class="who"><span class="badge b-mistral" title="Mistral" aria-hidden="true">Mi</span><a href="Run.dc.html" style="font-weight: 600; text-decoration: none">Mistral 7B · INT8 · batch 64</a></span></sc-raw-td>
+<sc-raw-td style="padding: 14px 8px; border-bottom: 1px solid #ECECE8"><span class="who"><span class="lab lab-mistral" title="Mistral AI" aria-hidden="true"></span><a href="Run.dc.html" style="font-weight: 600; text-decoration: none">Mistral 7B · INT8 · batch 64</a></span></sc-raw-td>
 <sc-raw-td style="padding: 14px 8px; border-bottom: 1px solid #ECECE8"><span class="who"><span class="chip" aria-hidden="true">B</span>Chip B × 1</span></sc-raw-td>
 <sc-raw-td style="padding: 14px 8px; border-bottom: 1px solid #ECECE8"><span class="st"><span class="ico ico-done" aria-hidden="true"></span>Done</span></sc-raw-td>
 <sc-raw-td class="num" style="padding: 14px 8px; border-bottom: 1px solid #ECECE8; text-align: right; background: rgba(244,192,6,0.08)">9 ms</sc-raw-td>
@@ -423,7 +424,7 @@ a{color:#1F4FD1}a:hover{color:#163A9C}
 </sc-raw-tr>
 <sc-raw-tr>
 <sc-raw-td style="padding: 14px 16px; border-bottom: 1px solid #ECECE8"><input type="checkbox" checked="{{rows.p1.on}}" sc-camel-on-change="{{rows.p1.toggle}}" aria-label="Select projected run on future chip" style="width: 18px; height: 18px"></sc-raw-td>
-<sc-raw-td style="padding: 14px 8px; border-bottom: 1px solid #ECECE8"><span class="who"><span class="badge b-llama" title="Llama · Meta" aria-hidden="true">Ll</span><a href="Run.dc.html" style="font-weight: 600; text-decoration: none">Llama 3 70B · FP8 · batch 32</a></span></sc-raw-td>
+<sc-raw-td style="padding: 14px 8px; border-bottom: 1px solid #ECECE8"><span class="who"><span class="lab lab-meta" title="Llama · Meta" aria-hidden="true"></span><a href="Run.dc.html" style="font-weight: 600; text-decoration: none">Llama 3 70B · FP8 · batch 32</a></span></sc-raw-td>
 <sc-raw-td style="padding: 14px 8px; border-bottom: 1px solid #ECECE8"><span class="who"><span class="chip chip-future" aria-hidden="true">A10</span>Future chip (A10 node) × 4</span></sc-raw-td>
 <sc-raw-td style="padding: 14px 8px; border-bottom: 1px solid #ECECE8"><span class="st"><span class="ico ico-model hatch" aria-hidden="true"></span>Modeled</span></sc-raw-td>
 <sc-raw-td class="num" style="padding: 14px 8px; border-bottom: 1px solid #ECECE8; text-align: right; background: rgba(244,192,6,0.14)">22 ms</sc-raw-td>
@@ -432,7 +433,7 @@ a{color:#1F4FD1}a:hover{color:#163A9C}
 </sc-raw-tr>
 <sc-raw-tr>
 <sc-raw-td style="padding: 14px 16px"><input type="checkbox" disabled="" aria-label="Select run 6" style="width: 18px; height: 18px"></sc-raw-td>
-<sc-raw-td style="padding: 14px 8px; color: #5F5F5A"><span class="who"><span class="badge b-llama" title="Llama · Meta" aria-hidden="true">Ll</span>Llama 3 70B · FP8 · batch 64</span></sc-raw-td>
+<sc-raw-td style="padding: 14px 8px; color: #5F5F5A"><span class="who"><span class="lab lab-meta" title="Llama · Meta" aria-hidden="true"></span>Llama 3 70B · FP8 · batch 64</span></sc-raw-td>
 <sc-raw-td style="padding: 14px 8px; color: #5F5F5A"><span class="who"><span class="chip" aria-hidden="true">A</span>Chip A × 8</span></sc-raw-td>
 <sc-raw-td style="padding: 14px 8px; color: #5F5F5A"><span class="st"><span class="ico ico-queue" aria-hidden="true"></span>Queued · 3rd in line</span></sc-raw-td>
 <sc-raw-td style="padding: 14px 8px; text-align: right; color: #5F5F5A">—</sc-raw-td>

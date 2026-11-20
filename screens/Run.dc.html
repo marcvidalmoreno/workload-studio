@@ -269,6 +269,10 @@ a{color:#1F4FD1}a:hover{color:#163A9C}
 button:disabled{background:#CFCFC9 !important;color:#3A3A37 !important;cursor:not-allowed !important}
 .bar-fill{transition:width 180ms ease-out}
 @media (prefers-reduced-motion: reduce){.bar-fill{transition:none}}
+/* Lab marks (simplified, drawn here): Meta for Llama, Mistral AI */
+.lab{display:inline-block;flex:none;width:20px;height:20px;background:center/20px no-repeat}
+.lab-meta{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 12c-1.7-2.7-3.1-5-5.1-5C4.6 7 3 9.3 3 12s1.6 5 3.9 5c2 0 3.4-2.3 5.1-5zm0 0c1.7 2.7 3.1 5 5.1 5 2.3 0 3.9-2.3 3.9-5s-1.6-5-3.9-5c-2 0-3.4 2.3-5.1 5z' fill='none' stroke='%230467DF' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E")}
+.lab-mistral{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect x='2' y='2' width='4' height='4' fill='%23FFD800'/%3E%3Crect x='6' y='2' width='4' height='4' fill='%23FFD800'/%3E%3Crect x='14' y='2' width='4' height='4' fill='%23FFD800'/%3E%3Crect x='18' y='2' width='4' height='4' fill='%23FFD800'/%3E%3Crect x='2' y='6' width='4' height='4' fill='%23FFAF00'/%3E%3Crect x='6' y='6' width='4' height='4' fill='%23FFAF00'/%3E%3Crect x='10' y='6' width='4' height='4' fill='%23FFAF00'/%3E%3Crect x='14' y='6' width='4' height='4' fill='%23FFAF00'/%3E%3Crect x='18' y='6' width='4' height='4' fill='%23FFAF00'/%3E%3Crect x='2' y='10' width='4' height='4' fill='%23FF8205'/%3E%3Crect x='10' y='10' width='4' height='4' fill='%23FF8205'/%3E%3Crect x='18' y='10' width='4' height='4' fill='%23FF8205'/%3E%3Crect x='2' y='14' width='4' height='4' fill='%23FA500F'/%3E%3Crect x='18' y='14' width='4' height='4' fill='%23FA500F'/%3E%3Crect x='2' y='18' width='4' height='4' fill='%23E10500'/%3E%3Crect x='18' y='18' width='4' height='4' fill='%23E10500'/%3E%3C/svg%3E")}
 </style>
 </helmet>
 <div style="min-height: 100vh; display: flex; flex-wrap: wrap; background: #F6F6F4; color: #1B1B1A; font-family: Inter, system-ui, sans-serif; font-size: 14px; line-height: 1.45">
@@ -290,7 +294,7 @@ button:disabled{background:#CFCFC9 !important;color:#3A3A37 !important;cursor:no
 
 <div style="display: flex; flex-direction: column; gap: 8px">
 <p style="margin: 0; font-size: 13px; color: #5F5F5A"><a href="Main.dc.html" style="text-decoration: none">Runs</a> / Run #412</p>
-<h1 style="margin: 0; font-size: 28px; font-weight: 600; letter-spacing: -0.01em">Llama 3 70B · Chip B × 8 · FP8 · batch 32</h1>
+<h1 style="margin: 0; font-size: 28px; font-weight: 600; letter-spacing: -0.01em; display: flex; align-items: center; gap: 12px"><span class="lab lab-meta" title="Llama · Meta" aria-hidden="true" style="width: 28px; height: 28px; background-size: 28px"></span>Llama 3 70B · Chip B × 8 · FP8 · batch 32</h1>
 <p style="margin: 0; color: #5F5F5A; display: flex; flex-wrap: wrap; gap: 16px">
 <span style="display: inline-flex; align-items: center; gap: 8px"><span aria-hidden="true" style="width: 10px; height: 10px; border-radius: 2px; background: #3A3A37"></span>Measured</span>
 <span>Done · 1,000 requests</span>
