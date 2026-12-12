@@ -7,7 +7,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { block, setBlock, decode, encode, jsonForScript, stripDev, SCREENS } from './lib.mjs';
 
-const RESUME_PREP = 'C:/Users/mvidalmoreno/Projects/resume/offers/2026-11-05-ai-inference-frontend-ux-freelance-leuven/prep/workload-studio-prototype.html';
+const RESUME_PREP = process.env.RESUME_PREP || '../resume/offers/2026-11-05-ai-inference-frontend-ux-freelance-leuven/prep/workload-studio-prototype.html';
 
 let outer = fs.readFileSync('source/export.html', 'utf8');
 const manifest = JSON.parse(block(outer, 'manifest'));
