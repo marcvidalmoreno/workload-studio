@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Workload Studio · About this project</title>
+<meta name="description" content="Why Workload Studio exists: a concept by Marc Vidal Moreno that turns AI benchmark data into a hardware decision.">
+<style>
+:root{--ink:#1B1B1A;--muted:#5F5F5A;--line:#E4E4E0;--bg:#F6F6F4;--panel:#FFFFFF;--accent:#1F4FD1;--accent-bg:#EEF1FB}
+*{box-sizing:border-box}
+html{background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
+body{margin:0}
+a{color:var(--accent)}a:hover{color:#163A9C}
+a:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:4px}
+.wrap{max-width:760px;margin:0 auto;padding:40px 24px 80px}
+.back{display:inline-block;margin-bottom:32px;font-size:14px;text-decoration:none}
+.eyebrow{margin:0;font-size:12px;letter-spacing:.04em;color:var(--muted)}
+h1{margin:4px 0 8px;font-size:34px;line-height:1.2;letter-spacing:-.01em}
+.lede{margin:0;color:#3A3A37;font-size:18px}
+h2{margin:48px 0 12px;font-size:22px;letter-spacing:-.01em}
+p,li{max-width:66ch}
+ul.ideas{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:12px}
+ul.ideas li{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 18px;max-width:none}
+ul.ideas b{display:block}
+.links{display:flex;flex-wrap:wrap;gap:8px 12px;margin-top:16px}
+.links a{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 14px;border:1px solid var(--accent);border-radius:8px;font-weight:600;text-decoration:none;font-size:14px;background:var(--panel)}
+.links svg{width:16px;height:16px;flex:none}
+.note{margin-top:16px;font-size:14px;color:var(--muted)}
+footer{margin-top:64px;padding-top:24px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
+</style>
+</head>
+<body>
+<div class="wrap">
+<a class="back" href="guide.html">&larr; User guide</a>
+
+<header>
+<p class="eyebrow">AISTACK · WORKLOAD STUDIO · CONCEPT</p>
+<h1>Why this exists</h1>
+<p class="lede">I designed and built Workload Studio in November 2026, to prepare for an interview for a front-end and UX role on imec's AIstack team. Rather than only talk about how I would work, I wanted to show it.</p>
+</header>
+
+<section aria-labelledby="start">
+<h2 id="start">The starting point</h2>
+<p>AIstack measures AI workloads on real hardware. Its next product, Workload Studio, was announced as "almost here", with no public description. So I took what was public and imagined what it could be: a place where a team decides where to run an AI model, based on what was actually measured.</p>
+<p>The people deciding are technical and busy, and the decision is expensive. A big benchmark table doesn't answer their question. The work was to turn that data into a decision they can trust.</p>
+</section>
+
+<section aria-labelledby="ideas">
+<h2 id="ideas">What I wanted to show</h2>
+<ul class="ideas">
+<li><b>The answer first, the detail one click away.</b> Every screen opens with one sentence that answers the question, then the evidence behind it.</li>
+<li><b>Measured and projected never look the same.</b> A guess is never ranked against a real run, so trust matches what was measured.</li>
+<li><b>Waiting shows progress.</b> A run says what it's doing, not just that it's busy, so waiting feels shorter.</li>
+<li><b>Trust is designed in.</b> Before a model is uploaded, you see where it's stored, who can open it and the day it's deleted.</li>
+</ul>
+<p>The <a href="guide.html">user guide</a> walks through all six screens and the reasons behind each one.</p>
+</section>
+
+<section aria-labelledby="how">
+<h2 id="how">How it was made</h2>
+<p>It started as a prototype made with Claude, which I then split into plain HTML screens rendered with React, so I could edit, version and refine each one by hand. The data is sample data: numbers are illustrative and the chips are named A, B and C on purpose.</p>
+<p>It's an independent concept, not an imec product, and it uses no imec data.</p>
+</section>
+
+<section aria-labelledby="who">
+<h2 id="who">Who made it</h2>
+<p>I'm Marc Vidal Moreno, a UX expert and front-end developer. I bridge technology and human needs, always with the user in mind, and the mind of the user in mind.</p>
+<div class="links">
+<a href="https://www.linkedin.com/in/marcvidalmoreno" rel="me"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.75h4v11H3zm6.5 0h3.8v1.5h.05c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.78 2.65 4.78 6.1v5.45h-4v-4.83c0-1.15-.02-2.63-1.6-2.63-1.6 0-1.85 1.25-1.85 2.55v4.91h-4z"/></svg>LinkedIn</a>
+<a href="https://github.com/marcvidalmoreno" rel="me"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.9 1.52 2.34 1.08 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.64 0 0 .84-.27 2.75 1.02a9.58 9.58 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.37.2 2.39.1 2.64.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.69-4.57 4.93.36.31.68.92.68 1.85v2.75c0 .27.18.58.69.48A10 10 0 0 0 12 2z"/></svg>GitHub profile</a>
+<a href="https://github.com/marcvidalmoreno/workload-studio"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M8 7l-5 5 5 5M16 7l5 5-5 5"/></svg>Source code</a>
+</div>
+</section>
+
+<footer>
+<p>Concept by Marc Vidal Moreno, November 2026 · sample data · not an imec product.</p>
+</footer>
+</div>
+</body>
+</html>

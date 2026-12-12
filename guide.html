@@ -16,6 +16,7 @@ nav.toc p{margin:0 0 8px;font-size:12px;letter-spacing:.04em;color:var(--muted)}
 nav.toc ol{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:2px}
 nav.toc a{display:block;padding:6px 10px;border-radius:8px;color:var(--ink);text-decoration:none}
 nav.toc a:hover{background:var(--accent-bg);color:var(--accent)}
+nav.toc .toc-sep{margin-top:24px}
 main{min-width:0}
 header{margin-bottom:40px}
 .eyebrow{margin:0;font-size:12px;letter-spacing:.04em;color:var(--muted)}
@@ -47,6 +48,7 @@ figcaption{margin-top:8px;font-size:13px;color:var(--muted)}
 .open{display:inline-flex;align-items:center;min-height:40px;padding:0 14px;border:1px solid var(--accent);border-radius:8px;font-weight:600;text-decoration:none;font-size:14px}
 .screen-head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px 16px}
 .screen-head h2{margin-bottom:0}
+footer p{margin:0 0 6px}
 footer{margin-top:64px;padding-top:24px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
 code{font:13px ui-monospace,Consolas,monospace;background:#ECECE8;padding:1px 5px;border-radius:4px}
 /* the signs, same as in the screens */
@@ -88,6 +90,10 @@ code{font:13px ui-monospace,Consolas,monospace;background:#ECECE8;padding:1px 5p
 <li><a href="#trace">Trace timeline</a></li>
 <li><a href="#limits">What's not built</a></li>
 </ol>
+<p class="toc-sep">PROJECT</p>
+<ol>
+<li><a href="about.html">Why it exists</a></li>
+</ol>
 </nav>
 
 <main>
@@ -95,7 +101,7 @@ code{font:13px ui-monospace,Consolas,monospace;background:#ECECE8;padding:1px 5p
 <p class="eyebrow">AISTACK · WORKLOAD STUDIO · CONCEPT</p>
 <h1>User guide</h1>
 <p class="lede">Workload Studio helps a team decide where to run an AI model: run it on real hardware, see what slows it down, try a fix, and pick the setup that meets the target at the lowest cost.</p>
-<p class="note"><a href="board.html">See all six screens on one page</a>.</p>
+<p class="note"><a href="board.html">See all six screens on one page</a> · <a href="about.html">Why this project exists</a>.</p>
 <p class="note">A concept mockup with sample data, not an imec product. Numbers are illustrative; chips are named A, B and C on purpose.</p>
 </header>
 
@@ -263,6 +269,7 @@ code{font:13px ui-monospace,Consolas,monospace;background:#ECECE8;padding:1px 5p
 
 <footer>
 <p>Concept by Marc Vidal Moreno, November 2026 · sample data · not an imec product.</p>
+<p><a href="about.html">About this project</a> · <a href="https://www.linkedin.com/in/marcvidalmoreno" rel="me">LinkedIn</a> · <a href="https://github.com/marcvidalmoreno" rel="me">GitHub profile</a> · <a href="https://github.com/marcvidalmoreno/workload-studio">Source code</a></p>
 </footer>
 </main>
 </div>
