@@ -4,6 +4,10 @@ Six-screen concept for imec's AIstack Workload Studio (interview prep, Nov 2026)
 Claude chat artifact (https://claude.ai/artifact/HPwyiq1ASwRGT8Df2R21kH), exported, then unpacked
 here so it can be edited and versioned. Sample data only, not an imec product.
 
+![The Runs screen](docs/screenshot.png)
+
+**Live:** none yet
+
 ## Work on it
 
 ```
