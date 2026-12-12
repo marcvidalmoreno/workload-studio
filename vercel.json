@@ -1,0 +1,3 @@
+{
+  "redirects": [{ "source": "/", "destination": "/guide.html", "permanent": false }]
+}
