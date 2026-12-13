@@ -26,6 +26,13 @@ ul.ideas b{display:block}
 .links a{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 14px;border:1px solid var(--accent);border-radius:8px;font-weight:600;text-decoration:none;font-size:14px;background:var(--panel)}
 .links svg{width:16px;height:16px;flex:none}
 .note{margin-top:16px;font-size:14px;color:var(--muted)}
+dl.stack{margin:16px 0 0;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:4px 18px}
+.stack div{padding:14px 0;border-top:1px solid var(--line)}
+.stack div:first-child{border-top:0}
+.stack dt{font-size:12px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
+.stack dd{margin:2px 0 0;max-width:66ch}
+@media (min-width:640px){.stack div{display:grid;grid-template-columns:150px 1fr;gap:16px}.stack dt{padding-top:3px}.stack dd{margin:0}}
+code{font:13px/1.4 ui-monospace,"Cascadia Code",Consolas,monospace;background:var(--accent-bg);padding:1px 5px;border-radius:4px}
 footer{margin-top:64px;padding-top:24px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
 </style>
 </head>
@@ -60,6 +67,21 @@ footer{margin-top:64px;padding-top:24px;border-top:1px solid var(--line);font-si
 <h2 id="how">How it was made</h2>
 <p>It started as a prototype made with Claude, which I then split into plain HTML screens rendered with React, so I could edit, version and refine each one by hand. The data is sample data: numbers are illustrative and the chips are named A, B and C on purpose.</p>
 <p>It's an independent concept, not an imec product, and it uses no imec data.</p>
+</section>
+
+<section aria-labelledby="stack">
+<h2 id="stack">Under the hood</h2>
+<p>For the technical reader: the whole thing is static files. No bundler, no npm dependencies, no back end, so it loads fast and any screen can be opened and edited on its own.</p>
+<dl class="stack">
+<div><dt>UI library</dt><dd>React 18.3.1, the production builds, served from the site itself rather than a CDN.</dd></div>
+<div><dt>Screens</dt><dd>One HTML file per screen. The markup is a template with <code>sc-if</code> and <code>sc-for</code> directives, and the logic is a small class with state and methods. A runtime that came with the Claude export, <a href="https://github.com/marcvidalmoreno/workload-studio/blob/main/shared/dc-runtime.js"><code>dc-runtime.js</code></a> (compiled from TypeScript), turns each file into React components in the browser. No JSX, no compile step.</dd></div>
+<div><dt>Styling</dt><dd>Hand-written CSS in each screen, Inter as the typeface. Charts are plain HTML and CSS (stacked bars, heat-tinted table cells, mini bars), with inline SVG for icons and the trace.</dd></div>
+<div><dt>Interaction</dt><dd>Component state drives the live What-if, the sortable Runs table and the Shading / Bars switch. Timers simulate the live run and the upload. Screens link to each other as real pages, and the run detail reads the run from its link (<code>?run=409</code>).</dd></div>
+<div><dt>Accessibility</dt><dd>Semantic HTML first, then ARIA where it adds something: <code>aria-live</code> for run status, <code>aria-sort</code> on sortable columns, <code>aria-pressed</code> on toggles, tooltips tied to their trigger with <code>aria-describedby</code>, text alternatives on charts.</dd></div>
+<div><dt>Data</dt><dd>Sample data written into each screen, for example the six runs in <code>runs()</code> in <a href="https://github.com/marcvidalmoreno/workload-studio/blob/main/screens/Run.dc.html"><code>Run.dc.html</code></a>. No API, no cookies, no tracking.</dd></div>
+<div><dt>Build</dt><dd>A Node.js script with no dependencies, <a href="https://github.com/marcvidalmoreno/workload-studio/blob/main/tools/build.mjs"><code>tools/build.mjs</code></a>, packs the six screens, React, the runtime and the font into one compressed, self-contained HTML file (about 1&nbsp;MB) that works offline.</dd></div>
+<div><dt>Hosting</dt><dd>Vercel static hosting with clean paths and redirects in <a href="https://github.com/marcvidalmoreno/workload-studio/blob/main/vercel.json"><code>vercel.json</code></a>. Code versioned on GitHub.</dd></div>
+</dl>
 </section>
 
 <section aria-labelledby="who">
