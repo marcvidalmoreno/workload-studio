@@ -6,8 +6,8 @@ here so it can be edited and versioned. Sample data only, not an imec product.
 
 ![The Runs screen](docs/screenshot.png)
 
-**Live:** https://workload-studio.vercel.app (opens the user guide; the six screens are linked from it)
-· **Why it exists:** [about page](https://workload-studio.vercel.app/about.html)
+**Live:** https://ai-workload-benchmarking-concept.vercel.app (opens the user guide; the six screens are linked from it)
+· **Why it exists:** [about page](https://ai-workload-benchmarking-concept.vercel.app/about)
 
 By Marc Vidal Moreno · [LinkedIn](https://www.linkedin.com/in/marcvidalmoreno) · [GitHub](https://github.com/marcvidalmoreno)
 

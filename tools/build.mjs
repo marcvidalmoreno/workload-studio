@@ -43,7 +43,7 @@ if (process.argv.includes('--copy')) {
     .replace(/href="screens\/[A-Za-z]+\.dc\.html"/g, 'href="workload-studio-prototype.html" target="_blank" rel="noopener"')
     .replace(/href="board\.html"/g, 'href="workload-studio-prototype.html" target="_blank" rel="noopener"')
     .replace(/src="guide\//g, 'src="workload-studio-guide/')
-    .replace(/href="about\.html"/g, 'href="https://workload-studio.vercel.app/about.html"');
+    .replace(/href="about\.html"/g, 'href="https://ai-workload-benchmarking-concept.vercel.app/about"');
   fs.writeFileSync(path.join(prep, 'workload-studio-guide.html'), guide);
   fs.mkdirSync(path.join(prep, 'workload-studio-guide'), { recursive: true });
   for (const f of fs.readdirSync('guide')) fs.copyFileSync(path.join('guide', f), path.join(prep, 'workload-studio-guide', f));

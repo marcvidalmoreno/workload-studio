@@ -1,3 +1,12 @@
 {
-  "redirects": [{ "source": "/", "destination": "/guide.html", "permanent": false }]
+  "cleanUrls": true,
+  "redirects": [
+    {
+      "source": "/:path*",
+      "has": [{ "type": "host", "value": "workload-studio.vercel.app" }],
+      "destination": "https://ai-workload-benchmarking-concept.vercel.app/:path*",
+      "permanent": true
+    },
+    { "source": "/", "destination": "/guide", "permanent": false }
+  ]
 }
