@@ -1,7 +1,7 @@
 # Workload Studio prototype
 
 Six-screen concept for imec's AIstack Workload Studio (interview prep, Nov 2026). Started as a
-Claude chat artifact (https://claude.ai/artifact/HPwyiq1ASwRGT8Df2R21kH), exported, then unpacked
+Claude chat artifact exported, then unpacked
 here so it can be edited and versioned. Sample data only, not an imec product.
 
 ![The Runs screen](docs/screenshot.png)
